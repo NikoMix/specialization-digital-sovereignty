@@ -1,0 +1,119 @@
+---
+title: Evidence Tracker
+description: Master checklist to track Module B evidence collection across the four audit categories, with the 24-month freshness rule and the 2-public-cloud-customers rule baked in.
+sidebar:
+  order: 10
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="tip">
+  Copy this tracker into your project management tool (Excel, Azure DevOps, Jira,
+  or SharePoint) and assign owners and due dates for each Module B control.
+  Update status as evidence is collected. Remember: **all evidence must be from
+  the last 24 months**, and at least one customer per control must be on
+  **Microsoft public cloud**.
+</Aside>
+
+## Status Legend
+
+| Symbol | Meaning |
+|---|---|
+| ⬜ | Not started |
+| 🟡 | In progress |
+| ✅ | Complete – evidence ready |
+| ❌ | Blocked / gap identified |
+| ⚠️ | Submitted – awaiting auditor confirmation |
+
+---
+
+## Pre-Qualification Gate
+
+| Item | Owner | Status | Notes |
+|---|---|---|---|
+| Module A pass on file (last 2 years A+B, or AEMSP 3.A last year) | | ⬜ | If missing, route to A+B combined audit (USD 6,000) |
+| Active Solutions Partner designation | | ⬜ | |
+| Microsoft enrollment confirmation (V1.2 — outside Partner Center) | | ⬜ | |
+| ≥ 2 unique customers with sovereign engagements in last 24 months | | ⬜ | |
+| At least one customer on Microsoft public cloud | | ⬜ | Hybrid-only / disconnected-only insufficient |
+| Customers span the 4 Module B audit categories | | ⬜ | |
+| DPO / CISO consent obtained for evidence sharing | | ⬜ | |
+| ISSI audit booked (8h, USD 3,600 or USD 6,000) | | ⬜ | |
+
+---
+
+## Module B – Category 1: Assess
+
+| Control | Description | Owner | Due Date | Status | Notes |
+|---|---|---|---|---|---|
+| B.1.1 | Governance & Compliance Assessment | | | ⬜ | 2 customers / 24 mo |
+| B.1.2 | Security & Access Control Assessment | | | ⬜ | Same 2 customers as B.1.1 |
+| B.1.3 | Sovereign Architecture & Infrastructure Readiness | | | ⬜ | Verifiable documentation |
+
+## Module B – Category 2: Design & PoC / Pilot
+
+| Control | Description | Owner | Due Date | Status | Notes |
+|---|---|---|---|---|---|
+| B.2.1 | Solution Design | | | ⬜ | 2 customers / 24 mo, **≥ 2 artefacts each** |
+| B.2.2 | WAF for Workloads | | | ⬜ | 2 workloads, 2 pillars each |
+| B.2.3 | PoC / Pilot | | | ⬜ | 2 customers / 24 mo, **2 artefacts each** |
+
+## Module B – Category 3: Delivery
+
+| Control | Description | Owner | Due Date | Status | Notes |
+|---|---|---|---|---|---|
+| B.3.1 | Deployment | | | ⬜ | **2 public-cloud customers** / 24 mo, **≥ 2 artefacts each** |
+| B.3.2 | Sovereign Skills & Clearances | | | ⬜ | Role matrix and/or certifications |
+| B.3.3 | Service Catalog Vetting | | | ⬜ | Catalog + policy + logs + quarterly review |
+| B.3.4 | Compliance Monitoring & Continuous Assurance | | | ⬜ | 2 customers / 24 mo, **≥ 2 artefacts each** |
+
+## Module B – Category 4: Review & Release for Operations
+
+| Control | Description | Owner | Due Date | Status | Notes |
+|---|---|---|---|---|---|
+| B.4.1 | Service Validation & Testing | | | ⬜ | Test plan + execution + logs + sign-off |
+| B.4.2 | Post-deployment Documentation | | | ⬜ | 2 customers / 24 mo, SOPs + versioned implementation artefacts |
+
+---
+
+## Customer Pool — anonymised mapping
+
+Track which customer can be used for which control. Customers may be reused.
+Add rows as needed.
+
+| Customer ID | Jurisdiction | Regulatory framework(s) | Cloud type | Engagement window (months ago) | Module B controls satisfied |
+|---|---|---|---|---|---|
+| Customer A | | | public / hybrid / disconnected | | |
+| Customer B | | | | | |
+| Customer C | | | | | |
+
+> **Rule reminder:** at least one customer per control must be on **Microsoft
+> public cloud**. Hybrid is acceptable **if** the public-cloud portion is
+> material and the sovereign controls are evidenced there. Pure disconnected /
+> national-partner-cloud evidence is **not accepted**.
+
+---
+
+## Module A Prerequisite Status (reference — not re-audited here)
+
+| Item | Status | Notes |
+|---|---|---|
+| Module A pass certificate / Microsoft email on file | ⬜ | Source: A+B audit (last 2 years) or AEMSP 3.A (last calendar year) |
+| Pass expiry date tracked | ⬜ | Re-audit Module A before this date if you want to keep doing other specializations |
+| If no Module A pass: combined A+B audit booked (USD 6,000) | ⬜ | |
+
+---
+
+## Evidence Submission Log
+
+| Date | Control | Document Name | Version | Customer (anonymised) | Submitted to | Confirmation Received |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+---
+
+## Auditor Queries & Responses
+
+| Date Received | Control | Query | Response | Date Resolved |
+|---|---|---|---|---|
+| | | | | |

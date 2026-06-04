@@ -1,0 +1,119 @@
+---
+title: Qualification Questionnaire
+description: Sovereignty-specific qualification questions that gate the engagement. Use this before scoping any SOW.
+sidebar:
+  label: Qualification questionnaire
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="This page may be shared with a customer's regulator or legal team">
+  Any edit requires sovereignty practice lead **and** legal/compliance reviewer
+  approval — see [content governance](../innersource/content-governance/).
+</Aside>
+
+Use this questionnaire **before** scoping the engagement. The answers drive
+your jurisdictional control matrix, SLZ pattern selection, and pricing.
+
+## 1. Jurisdiction
+
+- [ ] Which country / region's law governs the data?
+- [ ] Which supervisory authority (e.g., national DPA, sector regulator)?
+- [ ] Any cross-border processing constraints (Schrems II, SCCs, supplementary
+      measures)?
+- [ ] Is the customer subject to a national sovereign cloud mandate?
+
+## 2. Data classification
+
+What categories are processed?
+
+- [ ] Personal data (GDPR Art. 4)
+- [ ] Special-category personal data (GDPR Art. 9)
+- [ ] Children's data
+- [ ] Financial data (sector-regulated)
+- [ ] Health data
+- [ ] Classified / restricted (OFFICIAL-SENSITIVE / SECRET equivalents)
+- [ ] Trade secrets / IP
+- [ ] Other (specify): ____________
+
+## 3. Regulatory framework(s)
+
+GDPR + which of:
+
+- [ ] NIS2 (essential / important entity classification?)
+- [ ] DORA (which financial entity category? ICT third-party tier?)
+- [ ] EU Data Boundary
+- [ ] German **C5**
+- [ ] French **SecNumCloud**
+- [ ] Spanish **ENS** (Esquema Nacional de Seguridad)
+- [ ] Italian **ACN** / AGID classification
+- [ ] UK **NCSC CAF** / Cyber Essentials Plus
+- [ ] **BaFin** / EBA / ECB TIBER (financial)
+- [ ] **NIST 800-53** (FedRAMP-like scenarios)
+- [ ] **HDS** (Hébergeur de Données de Santé) for French health data
+- [ ] **TISAX** (automotive)
+- [ ] Sector-specific (specify): ____________
+
+## 4. Sovereignty posture target
+
+- [ ] **Data sovereignty** (where the data lives + who can access it)
+- [ ] **Operational sovereignty** (who can operate the platform)
+- [ ] **Software sovereignty** (control over the software supply chain / open
+      source / source-available components)
+- [ ] **Sovereign cloud tenant model** (Microsoft Cloud for Sovereignty
+      reference, national-partner cloud, or hybrid)
+
+## 5. Operator access constraints
+
+- [ ] Customer Lockbox required?
+- [ ] In-region operator attestation required?
+- [ ] Restricted Microsoft personnel access required (and to which roles)?
+- [ ] Customer SOC-only access model (no Microsoft eyes-on)?
+
+## 6. Existing landing zone
+
+- [ ] Greenfield — first Azure footprint
+- [ ] Retrofitting an existing **ALZ** to **SLZ**
+- [ ] Other landing zone (specify): ____________
+
+## 7. Workload archetypes in scope
+
+- [ ] LOB SaaS (web + API + data)
+- [ ] Regulated data platform (analytics on sensitive data)
+- [ ] Public-facing citizen service
+- [ ] AI on sensitive data (Confidential AI candidate)
+- [ ] Hybrid workload (Azure + Azure Local / on-prem)
+- [ ] M365 productivity + collaboration under sovereignty constraints
+- [ ] Other (specify): ____________
+
+## 8. Exit / portability requirements
+
+- [ ] **DORA Art. 28** exit clauses required?
+- [ ] Reversibility tests required (and how often)?
+- [ ] Data-portability format requirements?
+- [ ] Multi-cloud or fall-back-to-on-prem required as part of the exit plan?
+
+## 9. Existing certifications & evidence pool
+
+- [ ] Customer already holds ISO 27001 / SOC 2 / sector-specific certifications?
+- [ ] Customer has an existing internal SOC?
+- [ ] Customer has an existing compliance team / GRC tooling we should
+      integrate with?
+
+## 10. Decision-making
+
+- [ ] Who is the customer's **DPO** (Data Protection Officer)?
+- [ ] Who is the customer's **CISO** (or equivalent)?
+- [ ] Who is the customer's **service owner** for the in-scope workload(s)?
+- [ ] Who signs off on regulator-facing artefacts?
+
+---
+
+## Engagement gating
+
+Do **not** proceed to scope an SOW until:
+
+- All ten sections above are answered (an explicit "N/A" is fine — silence is not)
+- The jurisdictional matrix has been derived from the answers
+- The customer's DPO and CISO are identified and engaged

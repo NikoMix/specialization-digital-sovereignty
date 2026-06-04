@@ -1,0 +1,107 @@
+---
+title: "B.4.2 – Post-deployment Documentation"
+description: Evidence requirements for control B.4.2 — post-deployment documentation enabling BAU operations of sovereign workloads.
+sidebar:
+  label: "4.2 Post-deployment Documentation"
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Version control and stakeholder approval are explicit requirements">
+  B.4.2 calls out that implementation artefacts must be **version-controlled**
+  and **stakeholder-approved**. A SharePoint folder of unversioned PDFs is weak
+  evidence — use a git repo or document management system with version
+  history, and capture customer sign-off.
+</Aside>
+
+## What the Auditor Checks
+
+Post-deployment documentation enabling BAU operations:
+
+- SOPs available for BAU operations team (how-to scenarios for managing /
+  monitoring / maintaining sovereign workloads)
+- All implementation artefacts (design decisions, architecture docs,
+  procedures) captured, version-controlled, stakeholder-approved
+
+**Typical questions:**
+- Show us the SOP for Customer A's BAU ops team — including incident response
+  and Customer Lockbox approval.
+- Where are the implementation artefacts stored, and how do you track version
+  history?
+- Who signed off the artefacts on the customer side?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **SOPs for BAU operations** (manage / monitor / maintain sovereign workloads) | PDF / Word / wiki export | ⬜ |
+| 2 | **Incident response SOP** including regulator notification (GDPR 72h, NIS2 24h / 72h, DORA major-incident) | PDF / Word | ⬜ |
+| 3 | **Customer Lockbox approval SOP** (who approves, on what criteria, how to escalate) | PDF / Word | ⬜ |
+| 4 | **Architecture decision records (ADRs)** | Markdown / PDF | ⬜ |
+| 5 | **Architecture documentation** (HLD + LLD, as-built) | PDF / Visio | ⬜ |
+| 6 | **Procedures** (deployment, key rotation, DR test) | PDF / Word | ⬜ |
+| 7 | **Version control** evidence (git repo log, DMS version history) | screenshot / repo link | ⬜ |
+| 8 | **Customer stakeholder approval** (DPO / CISO / service owner sign-off) | PDF / signed email | ⬜ |
+
+- **Customers:** 2 unique
+- **Window:** last 24 months
+
+<Aside type="tip">
+  Use the [runbook template](../../engagement/deliverables/runbook-template/)
+  as the SOP starting shape — it already includes sovereignty drift response,
+  Customer Lockbox approval flow, and the regulatory-incident notification
+  matrix (GDPR / NIS2 / DORA).
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### SOP structure
+
+A defensible SOP set covers:
+
+| Scenario | SOP must include |
+|---|---|
+| Daily ops | Dashboards to check, alert triage, escalation contacts |
+| Customer Lockbox request | Approver matrix, decision criteria, response SLA, escalation |
+| Key rotation | Trigger, procedure, validation, rollback |
+| DR test | Schedule, scope, success criteria, evidence capture |
+| Regulator notification | GDPR 72h to supervisory authority; NIS2 24h early warning / 72h notification; DORA major-incident classification and reporting |
+| Drift response | What to do when Azure Policy flags non-compliance |
+| Service catalog change | How to request a new Azure service through the catalog vetting workflow ([B.3.3](../3-delivery/3-3-service-catalog-vetting/)) |
+
+### Version control evidence
+
+For each implementation artefact, show:
+
+- Repository or DMS location
+- Version history (at least 2 versions ideally)
+- Most-recent version reviewed within the last 12 months
+- Customer sign-off captured per version
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer A — SOPs + implementation artefacts | | ⬜ Not started | | |
+| Customer A — customer DPO/CISO sign-off | | ⬜ Not started | | |
+| Customer B — SOPs + implementation artefacts | | ⬜ Not started | | |
+| Customer B — customer DPO/CISO sign-off | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **No incident response SOP for the customer's specific regulation:** GDPR
+  72h is the default but NIS2 (24h early warning) and DORA (major-incident
+  classification) have stricter timing.
+- **No customer sign-off:** the auditor wants to see the customer formally
+  accepted the artefacts.
+- **Implementation artefacts in unversioned form:** move to git or a DMS with
+  history before the audit.

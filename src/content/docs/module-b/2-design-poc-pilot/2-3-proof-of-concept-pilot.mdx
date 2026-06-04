@@ -1,0 +1,104 @@
+---
+title: "B.2.3 – Proof of Concept (PoC) or Pilot"
+description: Evidence requirements for control B.2.3 — completed PoC or pilot applying governance, compliance, and digital sovereignty controls before rollout.
+sidebar:
+  label: "2.3 PoC / Pilot"
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Brownfield pilots must show no-disruption integration">
+  For brownfield customers, the auditor expects evidence that sovereign controls
+  were integrated into the **existing** architecture **without service
+  disruption** — not a parallel greenfield PoC that bypasses the real workload.
+</Aside>
+
+## What the Auditor Checks
+
+A completed PoC or pilot applying defined governance, compliance, and digital
+sovereignty controls — including hybrid / disconnected scenarios via Azure Arc
++ Azure Local where relevant.
+
+**Typical questions:**
+- Was this a greenfield or brownfield pilot?
+- What controls did you validate before production rollout?
+- Show us the gap log and corrective actions.
+
+---
+
+## Required Evidence Checklist
+
+For **each customer**, provide **2 artefacts** from this set:
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **PoC / pilot architecture diagram + scope** | Visio / draw.io / PDF | ⬜ |
+| 2 | **Reference design / blueprint** used as the PoC baseline | PDF / Word | ⬜ |
+| 3 | **Test plan + audit results** | PDF / Excel | ⬜ |
+| 4 | **Post-pilot review / lessons-learned summary** (gaps, corrective actions, benefits, results) | PDF / Word | ⬜ |
+
+- **Customers:** 2 unique
+- **Window:** last 24 months
+- **Per-customer artefact count:** 2
+
+### Mandatory PoC content
+
+The PoC must validate:
+
+- [ ] Customer or internal environment used for testing governance & compliance controls **before** rollout
+- [ ] Migration / adaptation plan to the sovereign cloud solution
+- [ ] For brownfield: sovereign controls integrated into the existing architecture without service disruption
+- [ ] Outcomes summary: gaps, corrective actions, benefits, results
+
+---
+
+## Evidence Guidance
+
+### Scoping the PoC
+
+A defensible PoC scope for B.2.3 typically includes at least one of:
+
+- Confidential Compute attestation flow (Confidential VM or Confidential
+  Container + attestation service)
+- Customer Lockbox approval workflow (test request → approver flow → audit log)
+- SLZ policy assignment + drift detection (deploy → policy denies → remediate)
+- Azure Arc enrolment of an on-prem workload + sovereign monitoring ingestion
+
+Keep the scope tight enough that you can finish the PoC inside 4–8 weeks while
+still producing the 4 evidence artefact families above.
+
+### Post-pilot review structure
+
+| Section | Content |
+|---|---|
+| Objectives | What the PoC was trying to prove |
+| Architecture | Reference + as-built diagrams |
+| Test results | Pass/fail per control |
+| Gaps | What didn't work and why |
+| Corrective actions | What changes for production rollout |
+| Benefits | What value the customer realised |
+| Recommendation | Go / no-go for production rollout |
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer A — artefact 1 | | ⬜ Not started | | |
+| Customer A — artefact 2 | | ⬜ Not started | | |
+| Customer B — artefact 1 | | ⬜ Not started | | |
+| Customer B — artefact 2 | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **No formal scope or test plan:** "we ran a PoC" without artefacts is not
+  evidence.
+- **Brownfield pilot shows disruption:** auditors push back if the pilot
+  required production downtime — re-cut the evidence to show the controlled
+  cut-over.
+- **No lessons-learned summary:** auditors expect partners to learn from PoCs;
+  a missing summary suggests low maturity.

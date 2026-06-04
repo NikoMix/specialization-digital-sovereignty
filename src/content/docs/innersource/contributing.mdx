@@ -1,0 +1,61 @@
+---
+title: Contributing
+description: How to contribute to the Digital & Data Sovereignty engagement toolkit.
+sidebar:
+  label: Contributing
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+This repository is **innersource** within the partner organisation.
+Contributions are welcome from any consultant who has delivered a Digital
+Sovereignty engagement. The goal is that **every lesson learned lands in the
+toolkit**, so the next engagement starts further along than the previous one.
+
+For the operational rules (branch naming, PR template, review SLA) see the
+root [CONTRIBUTING.md](https://github.com/) in the repo.
+
+## Where to contribute
+
+| Contribution type | Where |
+|---|---|
+| Module B control evidence-checklist improvement | `src/content/docs/module-b/<category>/<control>.mdx` + matching `.github/scripts/create-issues.sh` block |
+| Module A reference update | `src/content/docs/module-a/<control>.mdx` |
+| Engagement playbook page | `src/content/docs/engagement/<page>.mdx` |
+| Deliverable template | `src/content/docs/engagement/deliverables/<template>.mdx` |
+| Reference architecture | `src/content/docs/engagement/reference-architectures.mdx` |
+| Lesson learned | Open an issue using the **Lesson learned** template |
+| Engagement agent routing update | `.github/agents/engagement-agent.agent.md` |
+
+## Content rules
+
+All MDX content must follow [`.github/memories/mdx-content.md`](https://github.com/) —
+in particular:
+
+- Filenames have **no dots** (use `1-1-foo.mdx`, not `1.1-foo.mdx`).
+- Control numbers in prose always use dots (`B.1.1`, `A.2.1`).
+- Status icons are `⬜ 🟡 ✅` only.
+- `<` followed by a letter/digit in prose must be escaped as `&lt;`.
+
+## When you change a Module B evidence checklist
+
+If you add, remove, or reword an evidence item in a Module B control page, you
+**must** also update the matching block in `.github/scripts/create-issues.sh`
+so the auto-created GitHub issue checkboxes stay aligned. The doc and the
+issue are a single source of truth in two forms.
+
+## Regulator-facing content
+
+<Aside type="caution">
+  Any change to a page that may be shared with a customer's regulator,
+  supervisory authority, or external auditor requires **sovereignty practice
+  lead + legal/compliance reviewer** approval — see
+  [content governance](./content-governance/) for the full lifecycle.
+</Aside>
+
+## Evidence — never commit
+
+Real customer evidence, partner-confidential financials, and regulator
+correspondence must **never** be committed. The repo `.gitignore` blocks the
+common patterns — verify before pushing.

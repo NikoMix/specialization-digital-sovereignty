@@ -1,0 +1,100 @@
+---
+title: "B.2.2 – Well-Architected Review for Workloads"
+description: Evidence requirements for control B.2.2 — Azure Well-Architected Review for 2 workloads using Digital Sovereignty services, with two pillars exported per workload.
+sidebar:
+  label: "2.2 WAF for Workloads"
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="2 workloads, not 2 customers — and the workloads must use sovereign services">
+  B.2.2 counts **workloads**, not customers. You need WAF exports for **2
+  workloads using Digital Sovereignty services** (SLZ-deployed workloads,
+  Confidential Compute workloads, sovereign data platform workloads — anything
+  that materially relies on the sovereignty stack). Two workloads from the
+  **same** customer is acceptable.
+</Aside>
+
+## What the Auditor Checks
+
+Azure Well-Architected Review (or **WAF Assessment for Information Protection
+and Governance**) executed on workloads using Digital Sovereignty services, with
+**two pillars** exported per workload.
+
+**Typical questions:**
+- Which two pillars did you export, and why those two for this workload?
+- Show us the recommendations the WAF tool flagged, and what you did about them.
+- How does this WAF result link to the Module B [B.4.1](../4-review-release/4-1-service-validation-testing/)
+  validation evidence?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Workload 1** — WAF export, 2 pillars (Security is mandatory; pick one more, Operational Excellence recommended) | PDF / portal export | ⬜ |
+| 2 | **Workload 1** — sovereign services in scope listed (SLZ, mHSM, ACC, Customer Lockbox, …) | PDF | ⬜ |
+| 3 | **Workload 1** — customer name and engagement date on the export | PDF | ⬜ |
+| 4 | **Workload 2** — WAF export, 2 pillars | PDF / portal export | ⬜ |
+| 5 | **Workload 2** — sovereign services in scope listed | PDF | ⬜ |
+| 6 | **Workload 2** — customer name and engagement date on the export | PDF | ⬜ |
+
+- **Workloads:** 2
+- **Window:** last 24 months
+- **Tooling:** Microsoft WAF tool **or** WAF Assessment for Information
+  Protection and Governance
+
+<Aside type="tip">
+  Pair **Security** + **Operational Excellence** for sovereign workloads — the
+  Security pillar covers encryption / identity / monitoring (B.1.2 + B.3.4
+  cross-references) and Operational Excellence covers IaC + Policy enforcement
+  + drift detection (B.3.1 cross-references). Both directly map to other Module
+  B evidence and tell a coherent audit story.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Choosing the workloads
+
+Pick workloads where the sovereignty services are **material**. Examples:
+
+- A regulated data platform deployed in the customer's SLZ with mHSM keys
+- A Confidential AI workload on Confidential Containers + Confidential Ledger
+- A citizen-services LOB SaaS deployed under EU Data Boundary
+
+Avoid generic Azure workloads — the auditor expects the WAF result to surface
+sovereignty-relevant findings.
+
+### Running WAF
+
+Use:
+
+- [Azure Well-Architected Review tool](https://learn.microsoft.com/assessments/azure-architecture-review/)
+- Or the **WAF Assessment for Information Protection and Governance** variant
+
+Run with the customer's lead architect in the room, export the result, and
+sanitise any customer-identifying data only if the customer requires it (keep
+customer name visible by default — the auditor wants attribution).
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Workload 1 — WAF export (2 pillars) | | ⬜ Not started | | |
+| Workload 2 — WAF export (2 pillars) | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Only one pillar exported per workload:** the count is firm at two.
+- **WAF run on a non-sovereign workload:** the workload must materially use
+  sovereignty services.
+- **No follow-up on flagged recommendations:** the auditor will ask what you did
+  with the findings; have a remediation log ready.

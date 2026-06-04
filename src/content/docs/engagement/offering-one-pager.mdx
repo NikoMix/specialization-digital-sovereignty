@@ -1,0 +1,88 @@
+---
+title: Offering One-Pager
+description: A repeatable Digital Sovereignty offering you can put in front of a regulated-industry or public-sector customer.
+sidebar:
+  label: Offering one-pager
+  order: 1
+---
+
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
+
+## Outcome statement
+
+> Deploy a **Microsoft Cloud for Sovereignty** landing zone aligned to your
+> jurisdiction's regulatory baseline (GDPR + NIS2 + sector overlay), land your
+> first regulated workload with provable **data residency**, **confidential
+> compute**, and **evidence-ready controls**, and hand over to a sovereign-
+> aware operations team backed by hypercare.
+
+## Who this is for
+
+- **Public sector**: federal / national / regional government, defence-adjacent,
+  judiciary, citizen-services agencies
+- **Regulated industries**: financial services (DORA, BaFin, EBA, ECB),
+  healthcare (national health systems, life sciences), critical infrastructure
+  (NIS2 essential / important entities), telco (NIS2 + national regulators)
+
+## What you walk away with
+
+<CardGrid>
+  <Card title="Sovereign Landing Zone" icon="approve-check-circle">
+    Deployed SLZ accelerator (or bespoke ALZ-with-sovereignty-overlay) with
+    sovereign controls baseline, jurisdictional management-group hierarchy,
+    and the regulatory-framework policy initiative applied.
+  </Card>
+  <Card title="Confidential workload pattern" icon="seti:lock">
+    One regulated workload landed with Confidential VMs or Confidential
+    Containers, mHSM-backed keys, attestation, and Customer Lockbox.
+  </Card>
+  <Card title="Evidence pack" icon="document">
+    Audit-ready evidence covering residency, encryption, identity, monitoring,
+    incident response — signed off by your DPO / CISO.
+  </Card>
+  <Card title="Sovereign SOC handover" icon="seti:shield">
+    Sentinel in-region with data-residency-aware ingestion, sovereign analytics
+    rules, and an incident response SOP that names the regulator-notification
+    timing.
+  </Card>
+</CardGrid>
+
+## Engagement shape (anchors — adjust per customer)
+
+| Phase | Time-box | Deliverables |
+|---|---|---|
+| Discovery | 2 weeks | Qualification questionnaire + jurisdictional control matrix + initial reference architecture |
+| SLZ deployment | 4–6 weeks | SLZ in customer tenant + policy assignments + IaC repo + CI/CD with policy gates |
+| First regulated workload | 4–8 weeks | Workload designed (HLD/LLD), PoC validated, production deployed with all sovereign controls |
+| Validation & release | 2 weeks | Service validation testing, DPO/CISO sign-off, BAU handover |
+| Hypercare | ≥ 1 quarter | Quarterly sovereign controls review, regulatory-change watchlist |
+
+## Differentiators
+
+- **Jurisdictional control matrix** as a first-class artefact (not buried in an
+  HLD appendix)
+- **Sovereign controls evidence pack** generated continuously, not at the end
+  of the project
+- **Confidential-compute reference patterns** the customer can re-use across
+  workloads
+- **Specialist team** holding the [Digital & Data Sovereignty Advanced
+  Specialization](../overview/) audited by ISSI
+
+## How this becomes audit evidence
+
+Every step of this engagement produces an artefact that maps to a Module B
+control:
+
+| Engagement step | Module B controls evidenced |
+|---|---|
+| Discovery → qualification questionnaire + jurisdictional matrix | [B.1.1](../module-b/1-assess/1-1-governance-compliance-assessment/), [B.1.3](../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/) |
+| Discovery → security & access assessment | [B.1.2](../module-b/1-assess/1-2-security-access-control-assessment/) |
+| Design → HLD + LLD | [B.2.1](../module-b/2-design-poc-pilot/2-1-solution-design/) |
+| Design → WAF | [B.2.2](../module-b/2-design-poc-pilot/2-2-well-architected-review/) |
+| PoC → pilot results | [B.2.3](../module-b/2-design-poc-pilot/2-3-proof-of-concept-pilot/) |
+| Deployment → SLZ + ACC + Customer Lockbox + PIM + IaC | [B.3.1](../module-b/3-delivery/3-1-deployment/) |
+| Skilling & clearances | [B.3.2](../module-b/3-delivery/3-2-sovereign-skills-clearances/) |
+| Service catalog | [B.3.3](../module-b/3-delivery/3-3-service-catalog-vetting/) |
+| Monitoring & assurance | [B.3.4](../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) |
+| Validation & release | [B.4.1](../module-b/4-review-release/4-1-service-validation-testing/) |
+| BAU handover | [B.4.2](../module-b/4-review-release/4-2-post-deployment-documentation/) |

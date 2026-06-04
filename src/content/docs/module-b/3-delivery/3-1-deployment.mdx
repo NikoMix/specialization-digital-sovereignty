@@ -1,0 +1,124 @@
+---
+title: "B.3.1 – Deployment"
+description: Evidence requirements for control B.3.1 — production deployment evidence covering SLZ, ACC, M365 sovereign config, PIM, Customer Lockbox, IaC + Policy gates, pipeline policy enforcement, hybrid, backups, DR, segmentation.
+sidebar:
+  label: "3.1 Deployment"
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Microsoft public cloud customers only — and 2 artefacts per customer covering design → production">
+  B.3.1 is the strictest control in Module B. The two customers **must** be on
+  Microsoft public cloud (hybrid-only / disconnected-only / national-partner-
+  cloud is **not** accepted). For each customer, you need **≥ 2 artefacts**
+  spanning design through production.
+</Aside>
+
+## What the Auditor Checks
+
+Production deployment evidence covering **all** of:
+
+- Sovereign Landing Zone enforcement (data + processing restricted to approved
+  sovereign regions)
+- Keys, SKR & ACC (CMK, Secure Key Release, Azure Confidential Computing)
+- M365 sovereign configuration (Multi-Geo, Customer Lockbox, Customer Keys)
+- PIM & scoped privilege (JIT for admin roles)
+- Customer Lockbox configured (approval + audit workflows)
+- IaC & Policy gates (Policy-as-Code + CI/CD gates blocking non-compliant deploys)
+- Pipeline policy enforcement (automated build/deploy compliance checks)
+- Hybrid & disconnected environments via Azure Arc + Azure Local
+- Backups & DR runbooks within sovereign boundaries
+- Hardening & segmentation between sovereign and non-sovereign environments
+
+**Typical questions:**
+- Show us a live Customer Lockbox approval workflow (or a recorded one if customer access is restricted).
+- Walk us through a CI/CD pipeline run where a non-compliant deploy was blocked by Policy.
+- Show us PIM activation logs for a sovereign admin role.
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **SLZ enforcement** — policy assignments restricting region + service catalog | Bicep / Terraform / Policy JSON / portal screenshots | ⬜ |
+| 2 | **Keys, SKR & ACC** — CMK in mHSM, SKR config (if applicable), Confidential VM / Container inventory | Screenshots / config exports | ⬜ |
+| 3 | **M365 sovereign config** (if in scope) — Multi-Geo, Customer Lockbox, Customer Keys | Screenshots / admin centre exports | ⬜ |
+| 4 | **PIM** — role configuration, JIT activation, sampled activation logs | Screenshots / log exports | ⬜ |
+| 5 | **Customer Lockbox (Azure)** — enabled state + approval workflow demo (test request) | Screenshots / recorded demo | ⬜ |
+| 6 | **IaC & Policy gates** — repo link with Bicep/Terraform + Policy initiative assignments, plus a CI/CD run showing a policy denial | Repo + pipeline run link / PDF | ⬜ |
+| 7 | **Pipeline policy enforcement** — pipeline YAML with policy checks; sample run logs | YAML + log export | ⬜ |
+| 8 | **Hybrid / disconnected** — Azure Arc inventory, Azure Local node list (if in scope) | Screenshots / Excel | ⬜ |
+| 9 | **Backups & DR** — backup vault location, key custody, DR runbook execution evidence | PDF / screenshots | ⬜ |
+| 10 | **Hardening & segmentation** — network / identity / policy boundary between sovereign and non-sovereign environments | Diagrams + policy snippets | ⬜ |
+
+- **Customers:** 2 unique **Microsoft public cloud** customers
+- **Window:** last 24 months
+- **Per-customer artefact count:** ≥ 2, covering design → production
+- **Accepted documentation:** signed SOWs, solution design docs, project plan
+  + migration / deployment sequence, architecture diagrams, HLD + LLD, as-built
+  docs, production deployment demonstrations (screenshots, deployment logs,
+  validation reports) where customer approval allows.
+
+<Aside type="tip">
+  Get **customer DPO / CISO consent** for the Customer Lockbox demo and the
+  PIM log export **before** the audit session. These are the two evidence items
+  most likely to be blocked at the last minute by customer policy.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### SLZ enforcement
+- Reference the [Sovereign Landing Zone accelerator](https://github.com/Azure/sovereign-landing-zone)
+  or document the bespoke ALZ-with-sovereignty-overlay equivalent.
+- Show the **management group hierarchy** and the **policy initiative**
+  assignments that restrict region + service catalog.
+
+### Keys, SKR & ACC
+- Confidential VMs / Confidential Containers used where data class requires.
+- mHSM key hierarchy (root → workload-scoped keys), rotation policy.
+- Secure Key Release configured for confidential-compute workloads (or a
+  documented decision not to use SKR).
+
+### Customer Lockbox
+- Demo a test request end-to-end: request raised → approver receives → approve
+  → access granted → log captured.
+
+### IaC & Policy gates
+- Include a CI/CD run where the pipeline **blocked** a non-compliant deploy
+  (e.g., wrong region, missing tag). A pipeline that only ever shows green is
+  weak evidence.
+
+### Backups & DR
+- Confirm backup vault region keeps data inside the sovereign boundary.
+- Confirm backup encryption keys are customer-managed (CMK) where required.
+- Show a DR runbook **executed** (or tabletop) inside the audit window.
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer A — artefact 1 (e.g., as-built + Policy assignments) | | ⬜ Not started | | |
+| Customer A — artefact 2 (e.g., Customer Lockbox demo + PIM logs) | | ⬜ Not started | | |
+| Customer B — artefact 1 | | ⬜ Not started | | |
+| Customer B — artefact 2 | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Hybrid-only customer used:** B.3.1 requires Microsoft public cloud. Swap the
+  customer or document the public-cloud subset materially.
+- **Customer Lockbox enabled but no approval-workflow demo:** the auditor wants
+  to see the flow, not just the toggle.
+- **CI/CD pipeline has no policy denial example:** include a run where a
+  non-compliant change was blocked.
+- **DR runbook exists but was never executed:** schedule and run at least a
+  tabletop inside the audit window.
+- **Backup keys are platform-managed when CMK is required:** rotate to
+  customer-managed before the audit date.

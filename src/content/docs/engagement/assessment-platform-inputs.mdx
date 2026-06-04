@@ -1,0 +1,48 @@
+---
+title: Assessment Platform Inputs
+description: Microsoft assessments and assessment platform inputs to run during a Digital Sovereignty engagement — including the Sovereign Landing Zone assessment.
+sidebar:
+  label: Assessment platform inputs
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+For Digital Sovereignty engagements, run the following Microsoft assessments
+and feed the outputs into the corresponding Module B controls.
+
+## Mandatory assessments
+
+| Assessment | Purpose | Feeds Module B control(s) |
+|---|---|---|
+| **Sovereign Landing Zone assessment** (Microsoft Cloud for Sovereignty) | Validate SLZ readiness + sovereign controls baseline | [B.1.3](../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/), [B.3.1](../module-b/3-delivery/3-1-deployment/) |
+| **Well-Architected Review** (security-pillar deep dive on sovereign workloads) | Validate workload-level architecture | [B.2.2](../module-b/2-design-poc-pilot/2-2-well-architected-review/) |
+| **Cloud Adoption Strategy & Plan** inputs (framed by jurisdictional constraints) | Strategic plan + adoption plan | A.1.1 / A.1.2 (Module A reference) |
+| **MAP** (Microsoft Assessment Platform) inputs for regulated-workload inventory | Inventory + readiness | [B.1.3](../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/), [B.2.1](../module-b/2-design-poc-pilot/2-1-solution-design/) |
+| **Zero Trust maturity assessment** overlay | Security posture | [B.1.2](../module-b/1-assess/1-2-security-access-control-assessment/) |
+| **Defender for Cloud regulatory compliance baseline** export (per the customer's framework) | Continuous compliance snapshot | [B.3.4](../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) |
+
+## Optional / supporting assessments
+
+| Assessment | When to run |
+|---|---|
+| Cloud Adoption Security Review | Early in discovery; feeds Module A A.2.1 and Module B B.1.2 |
+| Azure Landing Zone Review | If retrofitting an existing ALZ to SLZ |
+| WAF Assessment for Information Protection and Governance | Alternative to the standard WAF for B.2.2 — preferred for sovereignty-heavy workloads |
+| Purview Compliance Manager assessments | ISO 27001 / NIST / GDPR control assessments feeding B.3.4 |
+
+## When to run them
+
+| Engagement phase | Run these |
+|---|---|
+| Discovery | Sovereign Landing Zone assessment, Cloud Adoption Security Review, MAP, Zero Trust maturity |
+| Design | WAF Review (with sovereignty overlay), Azure Landing Zone Review (if retrofit) |
+| Delivery | Defender for Cloud regulatory compliance baseline, Purview Compliance Manager assessments |
+| Validation & release | Repeat WAF + Defender exports as point-in-time evidence |
+
+<Aside type="tip">
+  Run the **Sovereign Landing Zone assessment** during the [discovery
+  workshop](./discovery-workshop/) — its output is the single biggest input
+  to your SLZ blueprint decision and the [B.1.3](../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/)
+  evidence.
+</Aside>

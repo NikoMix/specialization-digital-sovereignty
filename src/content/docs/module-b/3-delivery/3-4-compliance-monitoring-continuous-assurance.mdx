@@ -1,0 +1,112 @@
+---
+title: "B.3.4 – Compliance Monitoring and Continuous Assurance"
+description: Evidence requirements for control B.3.4 — continuous visibility, tracking, and enforcement of compliance across sovereign workloads using Azure-native governance and security.
+sidebar:
+  label: "3.4 Compliance Monitoring & Continuous Assurance"
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="≥ 1 monitoring stack must be live — and ≥ 2 evidence artefacts per customer">
+  The program guide requires monitoring using **at least one** of: Azure Policy
+  + initiatives, Defender for Cloud regulatory compliance, Purview Compliance
+  Manager, custom Log Analytics / Power BI dashboards, or 3rd-party tools. For
+  each of the 2 customers, provide **≥ 2 evidence artefacts**.
+</Aside>
+
+## What the Auditor Checks
+
+Continuous visibility, tracking, and enforcement of compliance across sovereign
+workloads using Azure-native governance + security.
+
+**Typical questions:**
+- Show us a live Defender for Cloud Regulatory Compliance dashboard for Customer A.
+- Walk us through the Azure Policy initiative you use for GDPR / NIS2 / ISO 27001 compliance.
+- How does your operations team review and act on compliance metrics — show us the procedure.
+
+---
+
+## Required Evidence Checklist
+
+### Monitoring stack (≥ 1 in use)
+
+| # | Tool | Status |
+|---|---|---|
+| 1 | **Azure Policy + initiatives** (sovereign controls baseline + framework initiative — GDPR / NIS2 / ISO 27001 / NIST / …) | ⬜ |
+| 2 | **Microsoft Defender for Cloud — Regulatory Compliance** dashboard active | ⬜ |
+| 3 | **Microsoft Purview Compliance Manager** mapped (ISO 27001 / NIST / GDPR control assessments) | ⬜ |
+| 4 | Custom dashboards via **Log Analytics / Power BI** | ⬜ |
+| 5 | **3rd-party assurance tool** integrated | ⬜ |
+
+### Per-customer evidence (×2 customers, ≥ 2 artefacts each)
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Compliance dashboards / audit reports / snapshots** | Screenshots / PDF | ⬜ |
+| 2 | **Azure Policy + Purview + Defender regulatory configuration** | Bicep / Policy JSON / portal export | ⬜ |
+| 3 | **3rd-party tool reports** (where used) | PDF | ⬜ |
+| 4 | **Live / production monitoring demonstration** (where customer approval allows) | Recorded demo / screenshots | ⬜ |
+| 5 | **Internal governance procedure for compliance-metric review** | PDF / Word | ⬜ |
+
+- **Customers:** 2 sovereign customer deployments
+- **Window:** last 24 months
+- **Per-customer artefact count:** ≥ 2
+
+---
+
+## Evidence Guidance
+
+### Defender for Cloud — Regulatory Compliance
+
+- Enable the relevant standards for the customer's framework (ISO 27001:2022,
+  NIST SP 800-53 R5, PCI DSS 4.0, plus the GDPR / NIS2 / DORA mappings where
+  available via Purview).
+- Export the Regulatory Compliance dashboard for each customer, dated.
+
+### Azure Policy initiatives
+
+- Apply Microsoft's built-in initiatives that match the customer's framework.
+- Augment with the **sovereign controls baseline** policy initiative from
+  Microsoft Cloud for Sovereignty.
+- Capture initiative assignment scope (MG / subscription / RG) and last
+  remediation run.
+
+### Purview Compliance Manager
+
+- Map controls (especially the GDPR + ISO 27018 + sector-specific overlays).
+- Export the assessment scores.
+
+### Governance procedure
+
+A defensible procedure typically includes:
+
+1. Weekly: ops team reviews Defender Regulatory Compliance + Policy
+   non-compliance trends.
+2. Monthly: sovereignty practice lead reviews drift + exception register.
+3. Quarterly: governance forum reviews framework-coverage gaps + new
+   Microsoft / regulatory updates.
+4. On change: any new Azure service or regulatory update triggers a re-run of
+   the relevant assessments.
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer A — artefact 1 (e.g., Defender dashboard export) | | ⬜ Not started | | |
+| Customer A — artefact 2 (e.g., Policy initiative config + governance procedure) | | ⬜ Not started | | |
+| Customer B — artefact 1 | | ⬜ Not started | | |
+| Customer B — artefact 2 | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **No governance procedure:** dashboards exist but no documented process for
+  reviewing and acting on the data.
+- **Single point-in-time export, no historical trend:** auditors want evidence
+  of **continuous** assurance — pair a current snapshot with a trend report.
+- **Defender for Cloud enabled but not configured for the customer's
+  framework:** add the relevant regulatory standards.

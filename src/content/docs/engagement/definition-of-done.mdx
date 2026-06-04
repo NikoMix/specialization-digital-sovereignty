@@ -1,0 +1,56 @@
+---
+title: Definition of Done
+description: Engagement definition-of-done for a Digital Sovereignty engagement.
+sidebar:
+  label: Definition of Done
+  order: 7
+---
+
+An engagement is **Done** when the following are all true.
+
+## SLZ baseline
+
+- [ ] **SLZ deployed** and policy-compliant against the sovereign controls
+      baseline (zero unresolved high-severity non-compliance findings)
+- [ ] **Management-group hierarchy** matches the jurisdictional design
+- [ ] **Policy initiatives** assigned at the correct scopes and remediated
+- [ ] **IaC repository** in customer git, with CI/CD policy gates blocking
+      non-compliant changes
+
+## Workload landed
+
+- [ ] All in-scope workloads **pinned to the agreed jurisdiction** with evidence
+      (Policy assignment + portal screenshot per workload)
+- [ ] **Confidential compute** applied to all data classes that require it,
+      or explicit ADR for any class where ACC was not used
+- [ ] **mHSM key hierarchy** in place, rotation configured, BCDR validated
+
+## Operator access
+
+- [ ] **Customer Lockbox** enabled and approval workflow tested end-to-end
+- [ ] **PIM** configured for sovereign admin roles, JIT activation sampled
+- [ ] **Attestation** operational for confidential workloads, evidence retained
+
+## Monitoring & assurance
+
+- [ ] **Defender for Cloud regulatory compliance** dashboard active for the
+      customer's framework
+- [ ] **Azure Policy** sovereign + regulatory initiatives assigned and
+      remediated
+- [ ] **Sentinel** in-region, data-residency-aware, sovereign analytics rules
+      live
+- [ ] Quarterly review cadence agreed and first review scheduled
+
+## Evidence pack
+
+- [ ] **Evidence pack** generated, version-controlled, and indexed
+- [ ] **Customer DPO / CISO sign-off** captured on the evidence pack
+- [ ] All evidence anonymisation rules applied where required
+
+## Handover & hypercare
+
+- [ ] **Sovereign SOC handover** complete (SOP, contact tree, escalation paths)
+- [ ] **Hypercare entry criteria** met (runbook reviewed by ops team, KT
+      sessions completed)
+- [ ] **Regulatory-change watchlist** established, first review scheduled
+- [ ] **Hypercare exit criteria** defined and agreed

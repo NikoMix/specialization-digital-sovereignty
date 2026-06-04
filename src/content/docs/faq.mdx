@@ -1,0 +1,200 @@
+---
+title: Frequently Asked Questions
+description: Common questions partners ask during the Digital & Data Sovereignty Advanced Specialization engagement.
+sidebar:
+  order: 11
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Program & enrollment
+
+### How long is a Digital Sovereignty pass valid?
+
+The pass satisfies the audit requirement for **2 years** as the audit-cycle
+anchor. The V1.2 program guide separately references a **1-calendar-year
+program status term** — track both. Treat **2 years** as your planning horizon
+for the next ISSI audit, and watch for any annual renewal step Microsoft may add
+under the program status term.
+
+### Where do I enroll for V1.2?
+
+V1.2 (active January 1 – June 30, 2026) enrollment is **outside Partner Center
+until further notice**. Microsoft contacts pre-qualified partners during Q2 FY26.
+Confirm enrollment with your PDM.
+
+### What does the audit cost?
+
+| Path | Cost |
+|---|---|
+| Module B alone (Module A already passed) | **USD 3,600** |
+| Module A + Module B combined | **USD 6,000** |
+
+A gap review is included with each module audit.
+
+### How long is the audit?
+
+**8 hours**, remote, conducted by **ISSI**.
+
+---
+
+## Module A prerequisite
+
+### Do I have to re-audit Module A?
+
+**No.** Module A is a prerequisite for Digital Sovereignty and is **not
+re-audited** at this audit. You must have an active Module A pass from another
+A+B audit within the **last 2 years**, or an AEMSP 3.A pass within the **last
+calendar year**.
+
+### What if I don't have a current Module A pass?
+
+Route the engagement to a **combined A+B audit (USD 6,000)** with ISSI instead
+of a standalone Module B audit.
+
+### Is the Module A content in this repo useful even though it isn't audited?
+
+Yes — it is **reference only** for two reasons:
+
+1. Consultants engaging the customer need to understand the prerequisite
+   landscape (Module A is the foundation other specializations also rely on).
+2. The same partner organisation may pursue multiple specializations, and the
+   Module A audit content stays consistent across them.
+
+---
+
+## Customer evidence
+
+### How many customers do I need per control?
+
+**2 unique customers**, with engagement evidence from the **last 24 months**.
+
+### Can I reuse the same customer across multiple controls?
+
+**Yes.** The same customer may be reused across multiple Module B controls. The
+same case study may be referenced multiple times.
+
+### Can I use a hybrid or disconnected customer?
+
+- **Hybrid is acceptable** **if** the public-cloud portion is material and the
+  sovereign controls are evidenced on the public-cloud side.
+- **Disconnected-only** (e.g., pure Azure Local) is **not** acceptable.
+- **National-partner-cloud** evidence is **not** considered.
+
+You must have at least one customer on **Microsoft public cloud** per control.
+
+### Can the customer name be anonymised?
+
+Yes — replace customer names with "Customer A", "Customer B", etc. Keep the
+jurisdiction and regulatory framework tag visible (e.g., "Customer A — DE /
+BaFin-regulated bank") because the auditor uses that context to assess the
+controls. Always obtain DPO / CISO consent before sharing evidence with ISSI
+under the audit NDA.
+
+---
+
+## Evidence formats
+
+### Are PowerPoints sufficient evidence?
+
+**No, not alone.** The program guide accepts PowerPoints as **high-level
+overviews only**. Back them with the source artefacts (assessment reports, HLD
+/ LLD, runbooks, policy exports, dashboard screenshots, deployment logs).
+Excerpts are not accepted.
+
+### Do I need live demos?
+
+Yes, for controls that say "live monitoring" or "live production". Common
+demoable items:
+
+- B.3.1 — Customer Lockbox approval workflow, PIM activation
+- B.3.4 — Defender for Cloud regulatory compliance dashboard
+- B.4.1 — region-lock enforcement (attempt deploy outside allowed region)
+
+If the customer cannot grant live access, prepare a **recorded walkthrough**
+captured with their explicit approval.
+
+### What file naming convention should I use?
+
+`[ControlRef]_[DocumentType]_v[N]_[Cust].pdf` — for example
+`B1.1_GovernanceAssessment_v2_CustA.pdf`. Maintain an **Evidence Index**
+spreadsheet that maps every control → file → version → date → customer.
+
+---
+
+## Technical controls
+
+### Is Confidential Computing mandatory?
+
+Not for every workload — but B.3.1 lists "Keys, SKR & ACC" as an in-category
+item. The partner must show **either** CMK + Secure Key Release **or** Azure
+Confidential Computing where applicable to the data class. If the data class
+doesn't warrant ACC, **document the decision** in the LLD with the customer's
+data classification rationale.
+
+### Does the customer have to have Customer Lockbox enabled?
+
+B.3.1 enumerates Customer Lockbox explicitly. Enable it in the customer tenant
+before the evidence date and capture the approval workflow (real or test
+request screenshots). If the customer refuses Customer Lockbox, document the
+governance decision and the compensating controls.
+
+### How fresh does WAF evidence need to be (B.2.2)?
+
+Within the **24-month audit window**, and it must be a WAF export for **2
+workloads using Digital Sovereignty services** (e.g., SLZ-deployed workloads),
+with **two pillars** exported. Use the Microsoft WAF tool or the WAF Assessment
+for Information Protection and Governance.
+
+### What counts as "Sovereign Landing Zone"?
+
+The [SLZ accelerator on GitHub](https://github.com/Azure/sovereign-landing-zone)
+is the canonical reference. A bespoke ALZ-with-sovereignty-overlay can qualify
+if it implements the sovereign controls baseline, the policy portfolio, and the
+management-group hierarchy aligned to data residency constraints. Document the
+mapping explicitly.
+
+---
+
+## Audit logistics
+
+### What format does ISSI want evidence in?
+
+ISSI generally accepts **PDF, Word, Excel, and PowerPoint** documents.
+Screenshots should be exported as PDF where possible. All documents named per
+the convention above. Confirm the submission channel (SharePoint / portal /
+email) at scheduling.
+
+### What happens if I fail?
+
+You receive a **remediation report** itemising the specific controls and gaps.
+You typically have **30 days** to address findings. Note: V1.2 closes
+**June 30, 2026** — schedule with enough buffer to allow remediation inside the
+window.
+
+### Is the audit conducted in English?
+
+Yes, by default. Confirm with ISSI at scheduling if your team needs another
+language.
+
+---
+
+## Post-specialization
+
+### Where does the specialization badge appear?
+
+On your **Microsoft AppSource partner profile**, in **Microsoft Partner
+Finder**, and as a downloadable badge for your website / marketing materials.
+
+### Are there additional benefits beyond the badge?
+
+Yes — Microsoft field sellers route **regulated-industry and public-sector**
+deals to partners with this specialization first. Co-sell priority for
+sovereignty workloads, early access to SLZ updates, and inclusion in Microsoft
+Cloud for Sovereignty go-to-market programmes.
+
+<Aside>
+  Benefits and programmes change periodically. Confirm current benefits with
+  your PDM or on the
+  [Microsoft Partner Network benefits page](https://partner.microsoft.com/en-us/partnership/partner-network/benefits).
+</Aside>

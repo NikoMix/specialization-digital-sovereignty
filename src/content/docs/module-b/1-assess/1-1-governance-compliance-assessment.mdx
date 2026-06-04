@@ -1,0 +1,118 @@
+---
+title: "B.1.1 – Governance and Compliance Assessment"
+description: Evidence requirements for control B.1.1 — structured assessment of the customer's governance framework, compliance obligations, and operational oversight aligned to digital sovereignty.
+sidebar:
+  label: "1.1 Governance & Compliance Assessment"
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Jurisdiction sensitivity">
+  Every evidence artefact for B.1.1 must be tagged with the customer's
+  **jurisdiction of data**, **jurisdiction of operator access**, and the
+  **regulatory framework(s)** in scope (GDPR, NIS2, DORA, Schrems II,
+  country-specific). A generic governance assessment with no jurisdictional
+  framing will fail audit.
+</Aside>
+
+## What the Auditor Checks
+
+The auditor verifies that the partner has a structured approach for assessing
+the customer's governance framework, compliance obligations, and operational
+oversight covering **all three** sub-areas: governance & policy portfolio, legal
+& regulatory mapping, and transparency & access controls.
+
+**Typical questions:**
+- Show us your governance assessment for Customer A — which regulations did you map and why?
+- How do you assess operator access governance (Customer Lockbox, transparency logs)?
+- How do you document the customer's policy portfolio against sovereignty principles?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Governance & policy portfolio review** (operating model, decision rights, policy catalog mapped to control frameworks) | PDF / Word | ⬜ |
+| 2 | **Legal & regulatory mapping** (applicable regulations, transfer mechanisms, jurisdiction matrix) | PDF / Excel | ⬜ |
+| 3 | **Transparency & access controls review** (operator access governance, Customer Lockbox, approval workflow, transparency logs) | PDF / Word | ⬜ |
+| 4 | **Assessment artefact per customer** — assessment report, templates / questionnaire, presentation, or documented plan | PDF / Word / PowerPoint | ⬜ |
+
+- **Customers:** 2 unique (same customer pool may be reused across other Module B controls)
+- **Window:** last 24 months
+- **Cloud type:** at least one customer on Microsoft public cloud
+
+<Aside type="tip">
+  Use the [qualification questionnaire](../../engagement/qualification-questionnaire/)
+  as the front-end intake for the assessment. Its jurisdiction / data
+  classification / regulatory framework structure maps directly to the three
+  sub-areas the auditor checks.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Governance & Policy Portfolio review
+
+Document the customer's:
+
+- **Operating model** for cloud governance (CCoE, Cloud Centre of Excellence, sovereignty council)
+- **Decision rights** and accountability (RACI for sovereignty decisions)
+- **Policy catalog** mapped to ISO 27001, ISO 27018, SOC 2, NIST, Microsoft
+  Cloud Security Benchmark (MCSB), plus the sovereign controls baseline from
+  Microsoft Cloud for Sovereignty
+- **Sovereignty posture** (data sovereignty / operational sovereignty / software
+  sovereignty — pick the target explicitly)
+
+### Legal & Regulatory Mapping
+
+Produce a **jurisdiction matrix** covering:
+
+| Dimension | Customer A | Customer B |
+|---|---|---|
+| Jurisdiction of data | | |
+| Jurisdiction of operator access | | |
+| Jurisdiction of law (governing contract) | | |
+| Primary regulation(s) (GDPR, NIS2, DORA, …) | | |
+| Cross-border transfer mechanism (SCCs, supplementary measures) | | |
+| Sector overlay (BaFin, ENS, C5, SecNumCloud, ACN, NCSC CAF) | | |
+
+### Transparency & Access Controls review
+
+Document:
+
+- Operator access governance (which Microsoft roles can access what, under
+  which conditions)
+- Customer Lockbox approval workflow (or compensating control if disabled)
+- Microsoft transparency logs reviewed
+- In-jurisdiction support / operator model (if required by the customer's
+  regulation)
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer A — governance assessment | | ⬜ Not started | | |
+| Customer A — legal/regulatory mapping | | ⬜ Not started | | |
+| Customer A — transparency/access review | | ⬜ Not started | | |
+| Customer B — governance assessment | | ⬜ Not started | | |
+| Customer B — legal/regulatory mapping | | ⬜ Not started | | |
+| Customer B — transparency/access review | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **No jurisdiction matrix produced:** auditors flag this immediately — a
+  governance assessment without the jurisdictional dimension is not a
+  sovereignty assessment.
+- **Regulation list is generic (just "GDPR"):** be specific about which articles
+  apply (e.g., GDPR Art. 28 processor obligations, Art. 32 security of
+  processing, NIS2 Annex I sector mapping).
+- **Customer Lockbox not addressed:** even if the customer chose not to enable
+  it, document the decision and the compensating control.
+- **Only one customer covered:** the 2-customer rule is hard.

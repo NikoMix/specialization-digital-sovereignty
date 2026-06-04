@@ -1,0 +1,116 @@
+---
+title: Runbook Template — Sovereignty operations
+description: BAU operations runbook template for Digital Sovereignty workloads. Includes drift response, Customer Lockbox approval, and regulator notification timing.
+sidebar:
+  label: Runbook template
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="This template may be shared with a customer's regulator or legal team">
+  Any edit requires sovereignty practice lead **and** legal/compliance reviewer
+  approval — see [content governance](../../innersource/content-governance/).
+</Aside>
+
+## 1. Document control
+
+| Field | Value |
+|---|---|
+| Customer | |
+| Workload | |
+| Owner | BAU operations team |
+| Version | |
+| Last reviewed | |
+| Sign-off | DPO, CISO, service owner |
+
+## 2. Architecture summary
+
+(1-page diagram + 1-paragraph overview, linking to the [LLD](./lld-template/))
+
+## 3. Daily operations
+
+| Activity | Cadence | Tool / dashboard | Owner |
+|---|---|---|---|
+| Defender for Cloud secure score check | Daily | Defender for Cloud | Ops |
+| Defender Regulatory Compliance review | Weekly | Defender for Cloud | Sovereignty lead |
+| Policy non-compliance trend | Weekly | Azure Policy | Ops |
+| Cost anomalies | Weekly | Cost Management | Ops |
+| Sentinel incident queue | Continuous | Sentinel | SOC |
+
+## 4. Sovereignty drift response
+
+When Azure Policy / Defender flags non-compliance:
+
+1. Triage within (SLA): _______
+2. If policy denies a deploy: contact the workload owner and resolve through
+   the [service catalog vetting](../../module-b/3-delivery/3-3-service-catalog-vetting/)
+   exception workflow
+3. If drift is detected post-deploy: open an incident, remediate via Policy
+   or IaC, capture the change in the change log
+4. Escalate to sovereignty practice lead if drift can't be remediated within
+   (SLA): _______
+
+## 5. Customer Lockbox approval flow
+
+1. Microsoft request raised → email notification to approver
+2. Approver reviews the justification + scope + time-bound access
+3. Approver decides within (SLA): _______
+4. If approved: access granted, audit log captured automatically
+5. If denied: log the rationale in the engagement's decision log
+6. Escalate ambiguous requests to: _______
+
+## 6. Key rotation
+
+| Key | Rotation cadence | Procedure ref | Validation |
+|---|---|---|---|
+| Root mHSM key | | | |
+| Workload key A | | | |
+
+## 7. Regulator-incident notification
+
+When an incident potentially triggers a regulator notification:
+
+| Regulation | Trigger | Notification window | Notification channel | Owner |
+|---|---|---|---|---|
+| **GDPR** Art. 33 | Personal-data breach | 72 hours to supervisory authority | (national DPA contact) | DPO |
+| **GDPR** Art. 34 | High-risk to data subjects | Without undue delay | Data subject notification | DPO |
+| **NIS2** Art. 23 | Significant incident — early warning | 24 hours | National CSIRT | CISO |
+| **NIS2** Art. 23 | Significant incident — incident notification | 72 hours | National CSIRT | CISO |
+| **NIS2** Art. 23 | Significant incident — final report | 1 month | National CSIRT | CISO |
+| **DORA** Art. 19 | Major ICT-related incident | Per RTS timing (initial / intermediate / final) | Competent authority | CISO |
+| Sector-specific (e.g., BaFin, NCSC) | (per regulation) | (per regulation) | (per regulation) | (per regulation) |
+
+## 8. DR test
+
+| Aspect | Detail |
+|---|---|
+| Cadence | |
+| Scope | |
+| Success criteria | |
+| Evidence captured | |
+| Last run | |
+
+## 9. Change management
+
+- Standard change → automated via IaC pipeline (no separate approval)
+- Normal change → CAB approval + Policy compliance check
+- Emergency change → DPO + CISO retrospective sign-off within (SLA): _______
+
+## 10. Contacts
+
+| Role | Name | Channel | Out-of-hours |
+|---|---|---|---|
+| BAU ops on-call | | | |
+| SOC on-call | | | |
+| Sovereignty practice lead | | | |
+| Customer DPO | | | |
+| Customer CISO | | | |
+
+---
+
+## How this evidences Module B
+
+- Sections 4–7 → [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/)
+- Sections 3 + 4 → [B.3.4 Compliance Monitoring & Continuous Assurance](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)
+- Section 8 → [B.4.1 Service Validation & Testing](../../module-b/4-review-release/4-1-service-validation-testing/) (DR test feeds the validation evidence)

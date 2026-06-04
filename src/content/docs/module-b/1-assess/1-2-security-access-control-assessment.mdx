@@ -1,0 +1,106 @@
+---
+title: "B.1.2 – Security and Access Control Assessment"
+description: Evidence requirements for control B.1.2 — security posture and access control assessment aligned with Digital Sovereignty, Confidentiality, and Zero Trust.
+sidebar:
+  label: "1.2 Security & Access Control Assessment"
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Same 2 customers as B.1.1">
+  The program guide pairs B.1.1 and B.1.2 — use the **same 2 customers** for
+  both. The auditor expects to see a paired governance assessment (B.1.1) and
+  security assessment (B.1.2) for each customer.
+</Aside>
+
+## What the Auditor Checks
+
+Current-state security posture and access control aligned with Digital
+Sovereignty + Confidentiality + Zero Trust, covering **all** of: encryption
+practices, security baseline alignment, identity & access governance.
+
+**Typical questions:**
+- Show us your at-rest, in-transit, and in-use encryption assessment for Customer A.
+- How does the customer enforce least privilege across sovereign admin roles?
+- Where do you depart from MCSB / Zero Trust, and why?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Encryption practices assessment** — at rest (CMK / mHSM / EKM), in transit (TLS, Private Link, VPN-over-ER), in use (Confidential Compute, attestation), key rotation | PDF / Word | ⬜ |
+| 2 | **Security baseline alignment assessment** — Zero Trust segmentation, endpoint protection, monitoring, MCSB alignment | PDF / Word | ⬜ |
+| 3 | **Identity & Access governance assessment** — RBAC baseline, PIM, segregation of duties, break-glass | PDF / Word | ⬜ |
+| 4 | **Per-customer artefacts** — security assessment report, architecture diagrams, or policy documents covering encryption / IAM / security policy implementation | PDF / Visio / PowerPoint | ⬜ |
+
+- **Customers:** same 2 as B.1.1
+- **Window:** last 24 months
+
+<Aside type="tip">
+  Defender for Cloud's Secure Score + Regulatory Compliance dashboard for the
+  customer's framework (e.g., ISO 27001, NIST 800-53, GDPR) is the fastest way
+  to produce a structured baseline snapshot. Export it dated.
+</Aside>
+
+---
+
+## Evidence Guidance
+
+### Encryption practices
+
+For each customer, document and evidence:
+
+- **At rest:** which workloads use CMK vs. PMK, mHSM key hierarchy, EKM (where
+  applicable), key rotation cadence
+- **In transit:** TLS baseline (≥ 1.2), Private Endpoints inventory, VPN-over-
+  ExpressRoute pattern where required by jurisdictional separation
+- **In use:** Confidential VM / Confidential Container coverage per data class,
+  attestation policy, Secure Key Release configuration
+
+### Security baseline alignment
+
+- Map customer controls to **MCSB** (Microsoft Cloud Security Benchmark) and
+  document deviations.
+- Document **Zero Trust** posture across the five pillars (identity, endpoints,
+  apps, data, infrastructure, network).
+- Inventory monitoring coverage (Defender for Cloud plans enabled, Sentinel
+  workspace topology, data-residency-aware ingestion).
+
+### Identity & Access governance
+
+- **RBAC baseline:** custom role usage, scope of `Owner` / `Contributor`
+  assignments, just-enough-access.
+- **PIM:** which roles are eligible vs. active, approval requirements, MFA
+  enforcement, activation duration, alerting.
+- **Segregation of duties:** examples (deploy operator vs. security reviewer vs.
+  data steward).
+- **Break-glass:** account model, monitoring, vaulting.
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Customer A — encryption assessment | | ⬜ Not started | | |
+| Customer A — security baseline assessment | | ⬜ Not started | | |
+| Customer A — IAM governance assessment | | ⬜ Not started | | |
+| Customer B — encryption assessment | | ⬜ Not started | | |
+| Customer B — security baseline assessment | | ⬜ Not started | | |
+| Customer B — IAM governance assessment | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **In-use encryption not addressed:** many partners only cover at-rest and in-
+  transit. Confidential Compute coverage (or a documented decision not to use
+  it) is expected for sovereign workloads.
+- **PIM not configured:** even if the customer uses standing privileged
+  accounts, document the gap and the remediation plan — auditors expect to see
+  this in flight.
+- **MCSB deviation undocumented:** every deviation needs a written rationale and
+  compensating control.

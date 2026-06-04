@@ -1,0 +1,22 @@
+# CODEOWNERS — Digital & Data Sovereignty Specialization
+#
+# Replace the @sovereignty-practice-lead / @legal-compliance / @sovereign-soc-lead
+# placeholders with real GitHub usernames or teams after forking this template.
+
+# Default: sovereignty practice lead reviews everything
+*                                          @sovereignty-practice-lead
+
+# Module B audit content — the audit-critical pages
+/src/content/docs/module-b/                @sovereignty-practice-lead
+
+# Regulator-facing pages and innersource governance require legal review
+/src/content/docs/innersource/             @sovereignty-practice-lead @legal-compliance
+/src/content/docs/engagement/qualification-questionnaire.mdx @sovereignty-practice-lead @legal-compliance
+/src/content/docs/engagement/waf-assessment.mdx              @sovereignty-practice-lead @legal-compliance
+/src/content/docs/engagement/deliverables/                   @sovereignty-practice-lead @legal-compliance
+
+# Sovereign SOC + Sentinel patterns
+/src/content/docs/engagement/reference-architectures.mdx     @sovereignty-practice-lead @sovereign-soc-lead
+
+# CI / workflows
+/.github/                                  @sovereignty-practice-lead

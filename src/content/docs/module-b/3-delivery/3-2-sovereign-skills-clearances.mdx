@@ -1,0 +1,95 @@
+---
+title: "B.3.2 – Sovereign Skills & Clearances"
+description: Evidence requirements for control B.3.2 — personnel skills, regulatory awareness, and legal clearances for the applicable jurisdiction.
+sidebar:
+  label: "3.2 Sovereign Skills & Clearances"
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="At least one artefact family is required — both are stronger">
+  The program guide accepts **at least one** of: (a) a sovereign delivery role
+  matrix / org chart, **or** (b) Microsoft / ISO / government-recognized
+  certifications evidencing team readiness. Provide **both** if you have them.
+</Aside>
+
+## What the Auditor Checks
+
+Personnel skills, regulatory awareness, and legal clearances for the
+applicable jurisdiction, covering:
+
+- Sovereign delivery role matrix (responsibilities, regulatory competencies,
+  access boundaries)
+- Training & certifications (data protection, cloud sovereignty, security compliance)
+- In-country / in-region residency or clearance validation
+
+**Typical questions:**
+- Show us your sovereign delivery role matrix.
+- Which team members have in-country clearance for Customer A's jurisdiction?
+- Which Microsoft / ISO / government certifications does the team hold?
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Sovereign delivery role matrix or org chart** identifying teams / roles supporting sovereign engagements | Visio / PowerPoint / PDF | ⬜ |
+| 2 | **Microsoft certifications** held by the team (AZ-104, AZ-305, AZ-500, SC-100, SC-200, SC-300, AZ-700, AZ-400 as relevant) | Microsoft Learn transcripts / PDF | ⬜ |
+| 3 | **ISO certifications** held by the team (ISO/IEC 27001 lead implementer / auditor, ISO/IEC 27018) | PDF certificates | ⬜ |
+| 4 | **Government-recognized certifications / clearances** (where the customer's regulation requires in-country staff) | PDF / scanned letters | ⬜ |
+| 5 | **Training records** — data protection / cloud sovereignty / security compliance | PDF / LMS export | ⬜ |
+
+### Required (at least one of)
+
+- [ ] Sovereign delivery role matrix / org chart
+- [ ] Microsoft, ISO, or government-recognized certifications evidencing team readiness
+
+---
+
+## Evidence Guidance
+
+### Role matrix structure
+
+| Role | Responsibilities | Regulatory competencies | Access boundary |
+|---|---|---|---|
+| Sovereignty practice lead | Endorses regulator-facing content; final sign-off on engagement DoD | GDPR Art. 28, NIS2 Annex I, DORA Art. 28, country-specific | Cross-jurisdiction |
+| Lead architect (sovereign) | HLD/LLD ownership; SLZ pattern selection | Microsoft Cloud for Sovereignty, MCSB, Zero Trust | Per-engagement jurisdiction |
+| Sovereign SOC lead | Sentinel content, sovereign incident response | NIS2 24h/72h, GDPR 72h | Per-engagement jurisdiction |
+| In-country delivery engineer | On-the-ground delivery; customer-side access | Country-specific (e.g., DE / FR / IT clearance) | In-jurisdiction only |
+| Legal / compliance reviewer | Regulator-facing content sign-off | GDPR, NIS2, DORA, jurisdictional law | Cross-jurisdiction |
+
+### Recommended certification map
+
+| Discipline | Certifications |
+|---|---|
+| Azure operations | AZ-104, AZ-305 |
+| Security | AZ-500, SC-100, SC-200, SC-300 |
+| Networking | AZ-700 |
+| DevOps | AZ-400 |
+| Data protection | ISO/IEC 27001 lead implementer / auditor, ISO/IEC 27018 |
+| In-jurisdiction (where required) | National security clearances, sector-specific (e.g., BaFin-recognised, NCSC-cleared) |
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Sovereign delivery role matrix | | ⬜ Not started | | |
+| Microsoft cert transcripts (per person) | | ⬜ Not started | | |
+| ISO cert certificates | | ⬜ Not started | | |
+| In-jurisdiction clearances (where required) | | ⬜ Not started | | |
+| Training records | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Role matrix doesn't mention jurisdictional access boundaries:** add the
+  in-country vs. cross-jurisdiction column.
+- **Certifications listed but transcripts not exported:** export from Microsoft
+  Learn (set profile to public or export PDF transcripts).
+- **No in-country staff for a customer that requires it:** flag this as a
+  pre-qualification blocker before booking the audit.

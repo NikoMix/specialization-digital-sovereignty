@@ -1,0 +1,50 @@
+name: Lesson learned
+description: Capture a lesson learned from a real Digital Sovereignty engagement so the next consultant doesn't hit the same wall
+labels: ["innersource", "lesson-learned"]
+body:
+  - type: input
+    id: engagement
+    attributes:
+      label: Engagement (anonymised)
+      placeholder: e.g., Customer A — DE / BaFin-regulated bank — Q1 2026
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase the lesson came from
+      options:
+        - Pre-qualification
+        - Assess
+        - Design & PoC / Pilot
+        - Delivery
+        - Review & Release
+        - Hypercare / operations
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause
+  - type: textarea
+    id: what-to-do
+    attributes:
+      label: What should the next consultant do differently?
+    validations:
+      required: true
+  - type: input
+    id: control
+    attributes:
+      label: Affected control(s)
+      placeholder: e.g., B.3.1, B.3.4
+  - type: input
+    id: regulation
+    attributes:
+      label: Regulatory overlay (if any)
+      placeholder: e.g., GDPR + EU Data Boundary

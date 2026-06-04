@@ -1,0 +1,102 @@
+---
+title: "B.4.1 – Service Validation and Testing"
+description: Evidence requirements for control B.4.1 — validation and testing of data handling, residency, access, and protection controls before release to operations.
+sidebar:
+  label: "4.1 Service Validation & Testing"
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="One element from each of four sub-areas — all four required">
+  B.4.1 explicitly requires partners to demonstrate **at least one representative
+  element from each of** the four sub-areas listed below. Coverage of three
+  sub-areas is not enough.
+</Aside>
+
+## What the Auditor Checks
+
+Validation and testing of data handling, residency, access, and protection
+controls before release to operations. The partner must demonstrate at least
+one representative element from **each** of:
+
+- Data residency, encryption, access governance controls (region enforcement,
+  CMK / SKR, PIM workflows)
+- Sovereign configurations (region locks, network isolation, key mgmt) under
+  operations + failover scenarios
+- Monitoring & audit mechanisms capturing compliance events, access attempts,
+  anomalies
+- Test documentation & outcomes validating against sovereignty design criteria
+
+**Typical questions:**
+- Show us a region-enforcement test (attempt deploy outside sovereign region → blocked).
+- Walk us through a PIM activation: request → approve → activate → audit log.
+- Show us a failover test that kept the workload inside the sovereign boundary.
+
+---
+
+## Required Evidence Checklist
+
+### Sub-area 1 — Data residency, encryption, access governance
+- [ ] Region enforcement test (e.g., Azure Policy denies deploy outside allowed region)
+- [ ] CMK / SKR test (rotate key → workload re-validates → service continues)
+- [ ] PIM workflow test (request → approve → activate → audit log captured)
+
+### Sub-area 2 — Sovereign configurations under operations + failover
+- [ ] Region lock tested under operations (sample deploy attempts)
+- [ ] Network isolation tested (Private Link / NSG / firewall — packet capture or connection test)
+- [ ] Key management tested under failover (e.g., regional failover with mHSM replica)
+
+### Sub-area 3 — Monitoring & audit mechanisms
+- [ ] Compliance events captured (Defender for Cloud alert sampled)
+- [ ] Access attempts captured (Entra sign-in logs + Customer Lockbox approval log)
+- [ ] Anomalies captured (Sentinel analytics rule fired or test event injected)
+
+### Sub-area 4 — Test documentation & outcomes
+- [ ] Test plan & validation matrix on file
+- [ ] Test execution reports on file
+- [ ] Screenshots / logs proving Azure Policy / Defender / Purview behaved as intended
+- [ ] Sign-off / acceptance record confirming readiness for operational release
+
+---
+
+## Evidence Guidance
+
+### Test plan structure
+
+| Test ID | Sub-area | Control under test | Expected result | Actual result | Pass/fail | Evidence link |
+|---|---|---|---|---|---|---|
+| T-01 | Residency | Region restriction policy | Deploy in non-allowed region denied | Denied | ✅ | log link |
+| T-02 | Encryption | CMK rotation | Workload continues after rotation | OK | ✅ | screenshot |
+| T-03 | Access | PIM activation | JIT activation logged with approver | OK | ✅ | log link |
+| T-04 | Network isolation | Private Endpoint | Public connection denied | Denied | ✅ | screenshot |
+| T-05 | Failover | Multi-region mHSM | Workload survives regional failover within boundary | OK | ✅ | runbook output |
+| T-06 | Monitoring | Sentinel analytics | Test event fires alert | Alert fired | ✅ | rule run |
+
+### Sign-off
+
+The sign-off / acceptance record should be issued by the customer's:
+- DPO (or equivalent data protection function)
+- CISO (or equivalent security function)
+- Service owner
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Test plan & validation matrix | | ⬜ Not started | | |
+| Test execution report | | ⬜ Not started | | |
+| Screenshots / logs evidence pack | | ⬜ Not started | | |
+| Customer DPO / CISO sign-off | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Test plan exists, no execution evidence:** run the tests and capture logs.
+- **All tests are "happy path":** include at least one negative test per sub-
+  area (deploy denied, access blocked, alert fired).
+- **No customer sign-off:** auditors expect the customer to formally accept the
+  release to operations.

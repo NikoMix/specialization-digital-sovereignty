@@ -1,0 +1,65 @@
+---
+title: KT Plan Template — Sovereignty knowledge transfer
+description: Knowledge transfer plan template for Digital Sovereignty handover. Includes regulator-facing evidence walkthrough.
+sidebar:
+  label: KT plan template
+  order: 4
+---
+
+## 1. Audience & scope
+
+| Audience | What they need to know |
+|---|---|
+| BAU operations team | Daily ops, drift response, Customer Lockbox approval, regulator notification |
+| Sovereignty practice lead (customer-side) | Sovereignty design intent, decision log, regulatory mapping |
+| Customer DPO | Evidence pack walkthrough, regulator-facing artefacts |
+| Customer CISO | Security baseline, incident response, sovereign SOC |
+| Customer service owner | Workload behaviour, SLAs, change process |
+
+## 2. KT sessions
+
+| # | Session | Audience | Duration | Materials |
+|---|---|---|---|---|
+| 1 | Sovereignty design overview | All | 2h | HLD + jurisdictional matrix |
+| 2 | SLZ + Policy walkthrough | Ops + practice lead | 2h | LLD + Policy initiative assignments |
+| 3 | Customer Lockbox + PIM | Ops + CISO | 1h | Approval workflow + audit logs |
+| 4 | Confidential compute + key custody | Ops + CISO + DPO | 2h | Key hierarchy + attestation policy |
+| 5 | Monitoring stack + drift response | Ops + SOC | 2h | Defender + Policy + Sentinel |
+| 6 | Incident response + regulator notification | SOC + CISO + DPO | 2h | Runbook + notification matrix |
+| 7 | **Regulator-facing evidence walkthrough** | DPO + CISO | 2h | Evidence pack |
+| 8 | DR test (tabletop) | Ops + SOC | 3h | DR runbook |
+| 9 | Hypercare entry briefing | All | 1h | Hypercare plan |
+
+## 3. Materials checklist
+
+- [ ] All HLD / LLD / runbook versions current and stakeholder-approved
+- [ ] Evidence pack indexed and reviewed
+- [ ] Recordings + slides published to the customer's DMS
+- [ ] Customer git access verified for ops team
+- [ ] Dashboards bookmarked and access verified
+
+## 4. Validation method
+
+For each session:
+
+- [ ] Attendance list signed
+- [ ] Knowledge-check (5–10 questions) passed by ≥ 80% of attendees
+- [ ] Open questions logged + assigned
+- [ ] Re-run scheduled if knowledge check fails
+
+## 5. Sign-off
+
+| Role | Name | Signature | Date |
+|---|---|---|---|
+| Customer service owner | | | |
+| Customer ops lead | | | |
+| Customer DPO | | | |
+| Customer CISO | | | |
+
+---
+
+## How this evidences Module B
+
+- KT session 7 (regulator-facing evidence walkthrough) is direct evidence for
+  [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/).
+- KT session 8 (DR tabletop) feeds [B.4.1 Service Validation & Testing](../../module-b/4-review-release/4-1-service-validation-testing/).

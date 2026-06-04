@@ -1,0 +1,39 @@
+name: Template / deliverable improvement
+description: Propose a change to an engagement playbook page or deliverable template (HLD / LLD / runbook / KT / hypercare)
+labels: ["innersource", "template-improvement"]
+body:
+  - type: dropdown
+    id: template
+    attributes:
+      label: Which template / page?
+      options:
+        - offering-one-pager
+        - qualification-questionnaire
+        - discovery-workshop
+        - waf-assessment
+        - assessment-platform-inputs
+        - reference-architectures
+        - definition-of-done
+        - deliverables/hld-template
+        - deliverables/lld-template
+        - deliverables/runbook-template
+        - deliverables/kt-plan-template
+        - deliverables/hypercare-plan-template
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What gap did you encounter when using this template in a real engagement?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+  - type: checkboxes
+    id: regulator-exposure
+    attributes:
+      label: Regulator exposure
+      options:
+        - label: This template is sometimes shared with the customer's regulator or external auditor (requires legal/compliance reviewer)

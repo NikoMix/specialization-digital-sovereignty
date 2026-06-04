@@ -1,0 +1,175 @@
+---
+title: Audit Process
+description: End-to-end walkthrough of the 8-hour ISSI audit for the Digital & Data Sovereignty Advanced Specialization (V1.2).
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Overview
+
+The Digital & Data Sovereignty audit is conducted by **ISSI** (the designated
+auditor) as a **remote, 8-hour session** covering Module B's twelve controls
+across four categories. The audit is performed via video call + document review,
+and typically takes **4–8 weeks** end-to-end from enrollment confirmation to
+badge publication, depending on evidence readiness.
+
+<Aside type="tip">
+  Partners who prepare their Module B evidence package in advance (using this
+  guide) consistently report faster audit cycles and fewer remediation rounds.
+  Aim to have all evidence collected, indexed, and signed off by the customer
+  DPO / CISO **before** the 8-hour audit session.
+</Aside>
+
+---
+
+## Audit Phases
+
+<Steps>
+
+1. ### Pre-Qualification Confirmation
+
+   Confirm you meet all [pre-qualification requirements](../requirements/) — in
+   particular, the **Module A prerequisite** (active pass within the last 2
+   years from another A+B audit, or AEMSP 3.A within the last calendar year).
+
+   **Actions:**
+   - Module A pass certificate / Microsoft confirmation email archived
+   - Customer pool mapped against the four Module B audit categories
+   - Customer DPO / CISO consent for evidence sharing obtained
+
+2. ### Enrollment Confirmation (V1.2 — outside Partner Center)
+
+   For V1.2 (Jan 1 – Jun 30, 2026), enrollment is **outside Partner Center until
+   further notice**. Microsoft contacts pre-qualified partners during Q2 FY26.
+
+   **What happens next:**
+   - Microsoft confirms eligibility with your PDM
+   - You receive an enrollment confirmation email
+   - You schedule the ISSI audit directly
+
+3. ### ISSI Audit Scheduling
+
+   Engage ISSI to schedule the **8-hour audit session**. Confirm pricing:
+   **USD 3,600** for Module B alone, or **USD 6,000** for A+B combined (use this
+   path if Module A is not on file).
+
+   **Bring to scheduling:**
+   - Customer roster (anonymised, mapped to Module B controls)
+   - Confirmation of evidence submission channel (SharePoint / portal / email)
+
+4. ### Evidence Collection & Submission
+
+   Use the [Evidence Tracker](../evidence-tracker/) to manage collection across
+   the twelve Module B controls.
+
+   <Tabs>
+     <TabItem label="1. Assess">
+       | Control | Key evidence |
+       |---|---|
+       | [B.1.1 Governance & Compliance Assessment](../module-b/1-assess/1-1-governance-compliance-assessment/) | Assessment report covering governance, legal/regulatory mapping, transparency/access |
+       | [B.1.2 Security & Access Control Assessment](../module-b/1-assess/1-2-security-access-control-assessment/) | Encryption, baseline, IAM assessment artefacts |
+       | [B.1.3 Sovereign Architecture & Infrastructure Readiness](../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/) | Residency matrix, MG / landing-zone diagrams, BCDR plan |
+     </TabItem>
+     <TabItem label="2. Design & PoC / Pilot">
+       | Control | Key evidence |
+       |---|---|
+       | [B.2.1 Solution Design](../module-b/2-design-poc-pilot/2-1-solution-design/) | HLD + LLD covering residency, security, hybrid, governance, ops |
+       | [B.2.2 WAF for Workloads](../module-b/2-design-poc-pilot/2-2-well-architected-review/) | WAF export for 2 sovereign workloads, 2 pillars each |
+       | [B.2.3 PoC / Pilot](../module-b/2-design-poc-pilot/2-3-proof-of-concept-pilot/) | 2 artefacts per customer covering test plan + outcomes |
+     </TabItem>
+     <TabItem label="3. Delivery">
+       | Control | Key evidence |
+       |---|---|
+       | [B.3.1 Deployment](../module-b/3-delivery/3-1-deployment/) | Production deployment evidence — SLZ, ACC, Customer Lockbox, PIM, IaC + Policy, hybrid, DR |
+       | [B.3.2 Sovereign Skills & Clearances](../module-b/3-delivery/3-2-sovereign-skills-clearances/) | Role matrix and/or certifications |
+       | [B.3.3 Service Catalog Vetting](../module-b/3-delivery/3-3-service-catalog-vetting/) | Approved catalog, policy docs, audit logs, quarterly review |
+       | [B.3.4 Compliance Monitoring](../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) | Defender / Purview / Policy dashboards + reports |
+     </TabItem>
+     <TabItem label="4. Review & Release">
+       | Control | Key evidence |
+       |---|---|
+       | [B.4.1 Service Validation & Testing](../module-b/4-review-release/4-1-service-validation-testing/) | Test plan + execution + logs + sign-off |
+       | [B.4.2 Post-deployment Documentation](../module-b/4-review-release/4-2-post-deployment-documentation/) | SOPs + version-controlled implementation artefacts |
+     </TabItem>
+   </Tabs>
+
+5. ### 8-Hour ISSI Audit Session
+
+   The audit is a focused **8-hour remote session**. The auditor will:
+
+   - Walk through each Module B control with your engagement + technical leads
+   - Request **live demos** for controls that say "live monitoring" or "live
+     production" (e.g., Customer Lockbox approval workflow, Defender for Cloud
+     regulatory compliance dashboard, PIM activation log)
+   - Verify customer references against your submitted evidence
+   - Note any gaps for remediation
+
+   <Aside type="caution">
+     **PowerPoints alone are not sufficient evidence.** They are accepted as
+     high-level overviews only — bring the source documents (assessment
+     reports, HLD/LLD, runbooks, policy exports) and be ready to demo live.
+   </Aside>
+
+   **Bring to the session:**
+   - Sovereignty practice lead
+   - Lead architect with hands-on customer experience
+   - Customer evidence index (control → file → version → customer)
+   - Live demo environment (or screen recording where customer approval allows)
+
+6. ### Remediation (if applicable)
+
+   If the auditor identifies gaps, they provide a **remediation report**
+   itemising the specific controls and missing evidence.
+
+   <Aside type="caution">
+     You typically have **30 days** to address remediation findings. Delays can
+     push you outside the program window — V1.2 closes **June 30, 2026**.
+   </Aside>
+
+   - Address each finding systematically using the Module B pages
+   - Resubmit only the affected controls unless instructed otherwise
+
+7. ### Audit Pass & Specialization Award
+
+   Once ISSI confirms a pass, Microsoft updates your specialization status. The
+   pass satisfies the audit requirement for **2 years** (audit-cycle anchor —
+   see [FAQ](../faq/) for the program-status 1-year term reconciliation).
+
+   **Next steps after passing:**
+   - Confirm the badge appears on your Microsoft AppSource partner profile
+   - Update marketing materials and Partner Finder profile to mention Digital Sovereignty
+   - Brief your sales / co-sell team — Microsoft routes regulated-industry deals
+     to specialized partners first
+
+</Steps>
+
+---
+
+## Timeline Summary
+
+| Phase | Typical Duration |
+|---|---|
+| Pre-qualification + Module A prerequisite confirmation | 1–2 weeks |
+| Enrollment confirmation from Microsoft | Variable (Q2 FY26) |
+| ISSI audit scheduling | 1–2 weeks |
+| Evidence collection (prepared partner) | 2–4 weeks |
+| Evidence collection (unprepared partner) | 6–12 weeks |
+| **8-hour ISSI audit session** | **1 day** |
+| Remediation (if needed) | Up to 30 days |
+| Specialization badge publication | 1–2 weeks post-pass |
+| **Total (well-prepared partner)** | **~4–8 weeks** |
+
+---
+
+## Key Contacts
+
+| Role | Responsibility |
+|---|---|
+| **Microsoft PDM** | Enrollment confirmation, pre-qualification questions |
+| **ISSI auditor** | Evidence submission, 8-hour audit, remediation |
+| **Sovereignty practice lead** | Module B evidence coordination, regulator-facing content sign-off |
+| **Lead architect** | B.2.1 / B.3.1 / B.4.1 live demos and technical evidence |
+| **Customer DPO / CISO** | Evidence sharing consent + sign-off |
+| **Legal / Compliance reviewer** | Regulator-facing pages and innersource governance |

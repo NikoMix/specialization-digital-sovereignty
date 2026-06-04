@@ -1,0 +1,80 @@
+---
+title: Content Governance
+description: How pages move from Draft to Endorsed in this repo, with extra scrutiny for regulator-facing content.
+sidebar:
+  label: Content governance
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Every content page in this repo has a lifecycle state. Pages used by
+consultants in real engagements **must** be at least **Reviewed**, and any
+page shared with a regulator, supervisory authority, or external auditor
+must be **Endorsed**.
+
+## Lifecycle
+
+| State | Meaning | Who can promote |
+|---|---|---|
+| **Draft** | Created or substantially changed; not yet reviewed | Author |
+| **Reviewed** | Reviewed by a second consultant for technical accuracy and consistency with other pages | Sovereignty practice lead, or any senior consultant |
+| **Endorsed** | Endorsed for regulator-facing use; structurally and legally sound | Sovereignty practice lead **and** legal / compliance reviewer (both required) |
+| **Deprecated** | Superseded or out-of-date; kept for traceability but should not be used | Sovereignty practice lead |
+
+Track state in the page frontmatter (`status:` field) — or via the PR labels
+`status:draft`, `status:reviewed`, `status:endorsed`, `status:deprecated`.
+
+## Which pages require Endorsed status
+
+These pages are typically shared with regulators or external auditors and
+**must** be Endorsed before customer use:
+
+- `src/content/docs/engagement/qualification-questionnaire.mdx`
+- `src/content/docs/engagement/waf-assessment.mdx`
+- All pages in `src/content/docs/engagement/deliverables/`
+- Any Module B control page used as customer-facing material
+
+## Review checklist (Reviewed → Endorsed promotion)
+
+The legal / compliance reviewer must confirm:
+
+- [ ] Regulatory citations are accurate and current
+- [ ] Jurisdictional statements are correct
+- [ ] No customer-identifying information is leaked
+- [ ] Operator-access and Customer Lockbox claims align with current Microsoft
+      documentation
+- [ ] Incident-notification timing (GDPR 72h, NIS2 24h/72h, DORA major-incident)
+      is accurate
+
+The sovereignty practice lead must confirm:
+
+- [ ] Technical content is current against Microsoft Cloud for Sovereignty,
+      SLZ accelerator, and Azure Confidential Computing roadmap
+- [ ] Cross-links to Module B controls are correct
+- [ ] Evidence-pack implications are captured
+
+## Re-review cadence
+
+| Content category | Re-review at minimum |
+|---|---|
+| Module B control pages | After every audit cycle (≥ once per 2 years) |
+| Engagement playbook pages | Quarterly |
+| Reference architectures | Quarterly + on every Microsoft Cloud for Sovereignty update |
+| Innersource pages | Annually |
+| Deliverable templates | After every regulator-facing audit / customer review |
+
+## Deprecation
+
+When a page is superseded:
+
+1. Add `status: deprecated` to the frontmatter
+2. Add a top-of-page `<Aside type="caution">` linking to the new page
+3. Keep the file for at least one audit cycle for traceability
+4. Remove after the next audit cycle if no references remain
+
+<Aside type="tip">
+  Use the **Template improvement** or **Control improvement** issue templates
+  to propose changes — they collect the right metadata (regulatory overlay,
+  cross-impact, regulator exposure) for the reviewer pipeline.
+</Aside>

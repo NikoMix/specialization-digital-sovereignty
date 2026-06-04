@@ -1,0 +1,112 @@
+---
+title: "B.3.3 – Service Catalog Vetting"
+description: Evidence requirements for control B.3.3 — defined process to review, approve, and manage cloud services for sovereignty / security / residency compliance.
+sidebar:
+  label: "3.3 Service Catalog Vetting"
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="caution" title="Quarterly review cadence is enforced">
+  The program guide expects **quarterly service-catalog review reports**. An
+  approved catalog with no review history is weak evidence.
+</Aside>
+
+## What the Auditor Checks
+
+A defined process to review, approve, and manage cloud services for digital
+sovereignty / security / residency compliance, including:
+
+- Approved catalog with regular reviews
+- Policies restricting non-compliant services
+- Region + CMK enforcement
+- Documented exceptions / approvals via governance workflow
+
+**Typical questions:**
+- Show us your approved service catalog and the metadata you track per service.
+- Walk us through your service-vetting workflow for a new Azure service.
+- How do you handle exceptions — show us a sample exception ticket.
+
+---
+
+## Required Evidence Checklist
+
+| # | Evidence Item | Accepted Formats | Status |
+|---|---|---|---|
+| 1 | **Approved service catalog** with compliance metadata per service (residency, data class fit, CMK support, attestation availability, ACC support) | Excel / PDF / portal export | ⬜ |
+| 2 | **Vetting workflow** documentation (who proposes, who reviews, who approves, on what criteria) | PDF / Word | ⬜ |
+| 3 | **Policy documentation** restricting non-compliant services (Azure Policy 'Allowed locations', 'Allowed resource types', CMK enforcement initiatives) | Policy JSON / Bicep | ⬜ |
+| 4 | **Audit logs or exception approval records** (sample tickets / change records) | Screenshots / exports | ⬜ |
+| 5 | **Quarterly service-catalog review report** (at least one in the audit window) | PDF | ⬜ |
+
+---
+
+## Evidence Guidance
+
+### Service catalog metadata
+
+For each Azure service entry, capture:
+
+| Field | Example |
+|---|---|
+| Service name | Azure SQL Database |
+| Residency support | All Azure regions; CMK in customer mHSM |
+| Sovereign region availability | EU (Germany / France / Italy / Spain), Public sector (US Gov / UK Gov) |
+| Data class fit | Internal, Confidential (with CMK), Regulated (with TDE+CMK+private endpoint) |
+| CMK support | Yes |
+| Attestation availability | n/a |
+| ACC support | n/a |
+| Compliance certifications | ISO 27001, SOC 2, HIPAA, … |
+| Approval status | Approved / Under review / Restricted / Denied |
+| Last reviewed | YYYY-MM-DD |
+
+### Vetting workflow
+
+A simple, defensible workflow:
+
+1. New service request raised (ticket)
+2. Sovereignty practice lead reviews against the sovereignty principles
+3. Security architect reviews against MCSB + Zero Trust
+4. Legal / compliance reviewer checks regulatory implications
+5. Decision recorded in the catalog; if approved, Policy initiatives updated
+6. Quarterly review re-evaluates approvals against new Microsoft features /
+   regulatory changes
+
+### Policy enforcement
+
+Map the catalog to Azure Policy:
+
+- `Allowed locations` initiative restricts to sovereign regions
+- `Allowed resource types` initiative restricts to approved services
+- CMK enforcement initiatives (per service) for confidential / regulated data
+  classes
+- Tag-enforcement initiatives so data class tags drive policy decisions
+
+### Exception workflow
+
+Document how exceptions are raised, approved, time-bounded, and reviewed at
+the next quarterly cycle.
+
+---
+
+## Evidence Status
+
+| Item | Owner | Status | Last Updated | Notes |
+|---|---|---|---|---|
+| Approved service catalog (current) | | ⬜ Not started | | |
+| Vetting workflow doc | | ⬜ Not started | | |
+| Policy initiative assignments | | ⬜ Not started | | |
+| Sample exception ticket | | ⬜ Not started | | |
+| Quarterly review report (in window) | | ⬜ Not started | | |
+
+---
+
+## Common Gaps
+
+- **Catalog exists but no metadata for CMK / attestation / data class fit:**
+  add the columns and back-fill.
+- **No quarterly review:** schedule one before the audit date and publish the
+  output.
+- **Policy initiatives exist but aren't assigned to subscriptions / MGs:**
+  evidence the assignment, not just the definition.
