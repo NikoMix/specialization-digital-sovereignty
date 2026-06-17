@@ -1,0 +1,68 @@
+---
+title: "Module A – Cloud Foundation prerequisite checklist"
+description: "A single, simplified checklist for the Module A (Azure Essentials Cloud Foundation) prerequisite, with a map of how each Module A control feeds the Digital Sovereignty Module B audit."
+sidebar:
+  label: "Prerequisite checklist"
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note" title="Reference only — Module A is a prerequisite that is not re-audited in the Digital Sovereignty audit">
+  Module A (Azure Essentials Cloud Foundation) must **already be passed** — either
+  from an A+B audit in the last **2 years**, or AEMSP 3.A in the last **calendar
+  year**. The Digital Sovereignty auditor does **not** re-test Module A. Keep this
+  page as a quick readiness check, then spend your delivery effort on
+  [Module B](../../module-b/1-assess/1-1-governance-compliance-assessment/) and the
+  [end-to-end project plan](../../project-plan/).
+</Aside>
+
+## Why this page is deliberately short
+
+Module A proves your **general** cloud-foundation capability. The Digital
+Sovereignty audit re-runs the *sovereign* version of these same capabilities in
+Module B — against a Sovereign Landing Zone, confidential computing, customer key
+custody, and a specific regulatory framework. So treat Module A as a checklist to
+confirm before you start, and put your energy into Module B.
+
+## Prerequisite evidence checklist
+
+| Control | What it proves | Key required evidence |
+|---|---|---|
+| A.1.1 Cloud &amp; AI Adoption Business Strategy | A documented strategy tied to business value | Strategic plan, FinOps review, Cloud Adoption Strategy Evaluator |
+| A.1.2 Cloud &amp; AI Adoption Plan | A structured adoption plan | Cost Management report (with pricing-calculator output), DevOps Capability Assessment |
+| A.2.1 Security &amp; Governance Tooling | A security baseline is in place | Defender for Cloud baseline, Cloud Adoption Security Review |
+| A.2.2 Well-Architected Workloads | Workloads follow good architecture | Reference-architecture alignment, Well-Architected Review |
+| A.3.1 Repeatable Deployment | Infrastructure is deployed as code | Bicep / Terraform / ARM templates, Azure Landing Zone Review |
+| A.3.2 Plan for Skilling | The team is being upskilled | Skilling plan, Microsoft Learn paths, certifications planned per role |
+| A.3.3 Operations Management Tooling | Operations tooling is deployed | Azure Monitor / Automation / Backup deployment, sanitised DevSecOps artefact |
+
+**Coverage rules:** 2 unique customers per control; evidence within the last
+**12 months** (Module A window — distinct from Module B's 24-month window). Keep
+A.3.1 deployment artefacts recent for safety.
+
+## How Module A feeds Module B
+
+This mapping is the part to keep in mind during delivery: the work you did for
+Module A is the starting point for the sovereign controls the auditor *will* check.
+
+| Module A control | Feeds Module B control |
+|---|---|
+| A.1.1 Business Strategy | [B.1.1 Governance &amp; Compliance Assessment](../../module-b/1-assess/1-1-governance-compliance-assessment/) |
+| A.1.2 Adoption Plan (DevOps assessment) | [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) |
+| A.2.1 Security &amp; Governance Tooling | [B.1.2 Security &amp; Access Control Assessment](../../module-b/1-assess/1-2-security-access-control-assessment/), [B.3.4 Compliance Monitoring](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) |
+| A.2.2 Well-Architected Workloads | [B.2.2 Well-Architected Review](../../module-b/2-design-poc-pilot/2-2-well-architected-review/) |
+| A.3.1 Repeatable Deployment | [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) (Sovereign Landing Zone) |
+| A.3.2 Plan for Skilling | [B.3.2 Sovereign Skills &amp; Clearances](../../module-b/3-delivery/3-2-sovereign-skills-clearances/) |
+| A.3.3 Operations Management Tooling | [B.3.4 Compliance Monitoring](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/), [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/) |
+
+## Most common prerequisite gaps
+
+| Gap | Remediation |
+|---|---|
+| No FinOps review on file (A.1.1) | Run a FinOps review for at least 2 customers — it is required, not optional |
+| DevOps / Well-Architected assessment is informal (slides, no scoring) | Re-run via the Microsoft assessment portal and export the report |
+| Defender for Cloud not enabled long enough to baseline (A.2.1) | Enable early so it produces a baseline snapshot before the audit window |
+| Infrastructure-as-code doesn't cover identity / network / tagging (A.3.1) | Extend templates to cover all three required dimensions |
+| Skilling plan lacks target dates (A.3.2) | Add target certification dates per role and link Microsoft Learn paths |
+| DevSecOps artefact contains customer-identifying data (A.3.3) | Sanitise (redact tenant IDs and customer names) before submission |

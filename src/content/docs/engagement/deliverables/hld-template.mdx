@@ -1,8 +1,8 @@
 ---
-title: HLD Template — Sovereignty controls
+title: High-Level Design Template — Sovereignty controls
 description: High-Level Design template for Digital Sovereignty engagements. The Sovereignty controls section is mandatory.
 sidebar:
-  label: HLD template
+  label: High-Level Design template
   order: 1
 ---
 
@@ -10,8 +10,14 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution" title="This template may be shared with a customer's regulator or legal team">
   Any edit requires sovereignty practice lead **and** legal/compliance reviewer
-  approval — see [content governance](../../innersource/content-governance/).
+  approval — see [content governance](../../../innersource/content-governance/).
 </Aside>
+
+A **High-Level Design** describes *what* the solution is and *why*: the
+architecture shape, the sovereignty decisions, and how the pieces fit together.
+It is written for architects, the customer's Data Protection Officer, and the
+Chief Information Security Officer. The companion
+[Low-Level Design](../lld-template/) then specifies *how* each component is built.
 
 ## 1. Document control
 
@@ -52,11 +58,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 ### 3.3 Key custody model
 
-- mHSM topology (single / multi-region)
+- Managed Hardware Security Module (Managed HSM) topology (single / multi-region)
 - Key hierarchy (root → workload keys)
 - Rotation cadence
-- BYOK / HYOK model
-- Secure Key Release configuration (if ACC in scope)
+- Bring Your Own Key / Hold Your Own Key (BYOK / HYOK) model
+- Secure Key Release (SKR) configuration (if Azure Confidential Computing is in scope)
 
 ### 3.4 Operator access model
 
@@ -109,17 +115,17 @@ import { Aside } from '@astrojs/starlight/components';
 - Management-group hierarchy
 - Policy initiatives assigned (sovereign controls baseline + regulatory framework)
 
-## 7. Resiliency & BCDR
+## 7. Resiliency & business continuity / disaster recovery
 
-- RTO / RPO per workload
-- DR pattern (in-jurisdiction or documented decision)
+- Recovery Time Objective / Recovery Point Objective (RTO / RPO) per workload
+- Disaster recovery pattern (in-jurisdiction or documented decision)
 - Backup model
-- DR test cadence
+- Disaster recovery test cadence
 
 ## 8. Operations model
 
-- BAU operations team scope
-- Sovereign SOC integration
+- Business-as-usual operations team scope
+- Sovereign Security Operations Center integration
 - Incident response (regulator notification timing)
 - Change / release / catalog vetting
 
@@ -142,6 +148,6 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## How this evidences Module B
 
-- Sections 3 + 5 + 6 → [B.2.1 Solution Design](../../module-b/2-design-poc-pilot/2-1-solution-design/)
-- Section 7 → [B.1.3 Sovereign Architecture & Infrastructure Readiness](../../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/)
-- Section 8 → [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/)
+- Sections 3 + 5 + 6 → [B.2.1 Solution Design](../../../module-b/2-design-poc-pilot/2-1-solution-design/)
+- Section 7 → [B.1.3 Sovereign Architecture & Infrastructure Readiness](../../../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/)
+- Section 8 → [B.4.2 Post-deployment Documentation](../../../module-b/4-review-release/4-2-post-deployment-documentation/)

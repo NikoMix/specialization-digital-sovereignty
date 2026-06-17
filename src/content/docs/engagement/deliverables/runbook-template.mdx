@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution" title="This template may be shared with a customer's regulator or legal team">
   Any edit requires sovereignty practice lead **and** legal/compliance reviewer
-  approval — see [content governance](../../innersource/content-governance/).
+  approval — see [content governance](../../../innersource/content-governance/).
 </Aside>
 
 ## 1. Document control
@@ -26,7 +26,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 2. Architecture summary
 
-(1-page diagram + 1-paragraph overview, linking to the [LLD](./lld-template/))
+(1-page diagram + 1-paragraph overview, linking to the [Low-Level Design](../lld-template/))
 
 ## 3. Daily operations
 
@@ -44,7 +44,7 @@ When Azure Policy / Defender flags non-compliance:
 
 1. Triage within (SLA): _______
 2. If policy denies a deploy: contact the workload owner and resolve through
-   the [service catalog vetting](../../module-b/3-delivery/3-3-service-catalog-vetting/)
+   the [service catalog vetting](../../../module-b/3-delivery/3-3-service-catalog-vetting/)
    exception workflow
 3. If drift is detected post-deploy: open an incident, remediate via Policy
    or IaC, capture the change in the change log
@@ -111,6 +111,6 @@ When an incident potentially triggers a regulator notification:
 
 ## How this evidences Module B
 
-- Sections 4–7 → [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/)
-- Sections 3 + 4 → [B.3.4 Compliance Monitoring & Continuous Assurance](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)
-- Section 8 → [B.4.1 Service Validation & Testing](../../module-b/4-review-release/4-1-service-validation-testing/) (DR test feeds the validation evidence)
+- Sections 4–7 → [B.4.2 Post-deployment Documentation](../../../module-b/4-review-release/4-2-post-deployment-documentation/)
+- Sections 3 + 4 → [B.3.4 Compliance Monitoring & Continuous Assurance](../../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)
+- Section 8 → [B.4.1 Service Validation & Testing](../../../module-b/4-review-release/4-1-service-validation-testing/) (DR test feeds the validation evidence)

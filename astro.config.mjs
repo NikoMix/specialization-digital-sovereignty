@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkGfm from 'remark-gfm';
 
 // ─── Site URL & base path ─────────────────────────────────────────────────────
 // On GitHub Actions, GITHUB_REPOSITORY is "owner/repo" and GITHUB_REPOSITORY_OWNER
@@ -25,6 +26,14 @@ const githubUrl = process.env.ASTRO_GITHUB_URL ?? `https://github.com/${repo}`;
 export default defineConfig({
   site,
   base,
+  // GitHub Flavored Markdown tables/strikethrough/autolinks are parsed in BOTH
+  // .md and .mdx via remark-gfm. We register it explicitly (rather than relying
+  // on the default `gfm: true`) because the @astrojs/mdx pipeline does not
+  // reliably inherit the built-in GFM plugin in this Astro + Starlight version
+  // combination — without this, Markdown tables render as raw "| ... |" text.
+  markdown: {
+    remarkPlugins: [remarkGfm],
+  },
   integrations: [
     starlight({
       title: 'Digital & Data Sovereignty – Advanced Specialization',
@@ -42,9 +51,10 @@ export default defineConfig({
         { label: 'Overview', link: '/overview/' },
         { label: 'Pre-Qualification Requirements', link: '/requirements/' },
         { label: 'Audit Process', link: '/audit-process/' },
+        { label: 'Project Plan', link: '/project-plan/' },
         {
           label: 'Module A – Cloud Foundation (prerequisite)',
-          items: [{ autogenerate: { directory: 'module-a' } }],
+          link: '/module-a/prerequisite-checklist/',
         },
         {
           label: 'Module B – Digital Sovereignty',

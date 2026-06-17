@@ -1,8 +1,8 @@
 ---
-title: LLD Template — Sovereignty controls
+title: Low-Level Design Template — Sovereignty controls
 description: Low-Level Design template for Digital Sovereignty engagements. The Sovereignty controls section is mandatory.
 sidebar:
-  label: LLD template
+  label: Low-Level Design template
   order: 2
 ---
 
@@ -10,8 +10,13 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution" title="This template may be shared with a customer's regulator or legal team">
   Any edit requires sovereignty practice lead **and** legal/compliance reviewer
-  approval — see [content governance](../../innersource/content-governance/).
+  approval — see [content governance](../../../innersource/content-governance/).
 </Aside>
+
+A **Low-Level Design** specifies *how* each component from the
+[High-Level Design](../hld-template/) is built: exact resources, SKUs, policy
+assignments, network rules, and key hierarchy. It is the build-ready
+specification an engineer can deploy from.
 
 ## 1. Document control
 
@@ -40,16 +45,16 @@ import { Aside } from '@astrojs/starlight/components';
 
 ### 2.2 Confidential compute SKUs
 
-| Workload component | SKU | TEE technology | Attestation policy ref |
+| Workload component | SKU | Trusted Execution Environment technology | Attestation policy ref |
 |---|---|---|---|
 | | | AMD SEV-SNP / Intel TDX / SGX | |
 
-### 2.3 HSM key hierarchy
+### 2.3 Hardware Security Module key hierarchy
 
-- mHSM resource(s) + region
+- Managed Hardware Security Module resource(s) + region
 - Root keys + access policy
-- Workload-scoped keys (purpose, rotation, BYOK source if applicable)
-- SKR policy (if ACC in scope)
+- Workload-scoped keys (purpose, rotation, Bring Your Own Key source if applicable)
+- Secure Key Release policy (if Azure Confidential Computing is in scope)
 
 ### 2.4 Attestation policy
 
@@ -105,11 +110,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 10. Deployment runbook reference
 
-Link to the [runbook template](./runbook-template/) instance for this workload.
+Link to the [runbook template](../runbook-template/) instance for this workload.
 
 ## 11. Validation reference
 
-Link to the [B.4.1 test plan](../../module-b/4-review-release/4-1-service-validation-testing/) for this workload.
+Link to the [B.4.1 test plan](../../../module-b/4-review-release/4-1-service-validation-testing/) for this workload.
 
 ## 12. Sign-off
 
@@ -124,6 +129,6 @@ Link to the [B.4.1 test plan](../../module-b/4-review-release/4-1-service-valida
 
 ## How this evidences Module B
 
-- Section 2 → [B.2.1 Solution Design](../../module-b/2-design-poc-pilot/2-1-solution-design/), [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/)
-- Section 8 → [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) (IaC + Policy gates)
-- Section 9 → [B.3.4 Compliance Monitoring](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)
+- Section 2 → [B.2.1 Solution Design](../../../module-b/2-design-poc-pilot/2-1-solution-design/), [B.3.1 Deployment](../../../module-b/3-delivery/3-1-deployment/)
+- Section 8 → [B.3.1 Deployment](../../../module-b/3-delivery/3-1-deployment/) (IaC + Policy gates)
+- Section 9 → [B.3.4 Compliance Monitoring](../../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)

@@ -414,7 +414,7 @@ pipeline policy enforcement, hybrid + DR + segmentation.
 - [ ] Sovereign vs non-sovereign environment segmentation evidenced (network, identity, policy)
 
 ### Per-customer evidence (×2 public-cloud customers, ≥ 2 artefacts each)
-- [ ] **Customer A** — artefact 1 (SOW / design doc / migration plan / HLD+LLD / as-built / deployment demo)
+- [ ] **Customer A** — artefact 1 (SOW / design doc / migration plan / High-Level + Low-Level Design / as-built / deployment demo)
 - [ ] **Customer A** — artefact 2
 - [ ] **Customer B** — artefact 1
 - [ ] **Customer B** — artefact 2
@@ -586,7 +586,7 @@ Post-deployment documentation enabling BAU operations.
 
 ### Implementation Artefacts
 - [ ] Design decisions captured (architecture decision records)
-- [ ] Architecture docs (HLD + LLD)
+- [ ] Architecture docs (High-Level Design + Low-Level Design)
 - [ ] Procedures (deployment, key rotation, DR test)
 - [ ] All artefacts version-controlled (git repo or document management system)
 - [ ] Stakeholder approval recorded (customer DPO / CISO sign-off)

@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:links": "node .github/scripts/check-links.cjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.39.2",
-    "astro": "^6.3.5"
+    "astro": "^6.3.5",
+    "remark-gfm": "^4.0.1"
   }
 }

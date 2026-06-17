@@ -10,7 +10,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 <Aside type="caution" title="Per-customer artefact count is enforced">
   B.2.1 requires **≥ 2 design artefacts per customer** for **2 customers** in
-  the **last 24 months**. A single HLD per customer is not enough.
+  the **last 24 months**. A single High-Level Design per customer is not enough.
 </Aside>
 
 ## What the Auditor Checks
@@ -20,7 +20,7 @@ Security & Access controls; Hybrid & Resiliency architecture; Governance &
 Compliance integration; Operational Excellence & Repeatability.
 
 **Typical questions:**
-- Walk us through the HLD for Customer A — which decisions are sovereignty-driven?
+- Walk us through the High-Level Design for Customer A — which decisions are sovereignty-driven?
 - Where in the design is the data classification → region mapping enforced?
 - Which SLZ archetype did you pick for Customer B, and why?
 
@@ -42,8 +42,8 @@ For **each customer**, provide **≥ 2** artefacts from this set:
 - **Window:** last 24 months
 
 <Aside type="tip">
-  Use the [HLD template](../../engagement/deliverables/hld-template/) and
-  [LLD template](../../engagement/deliverables/lld-template/) as the starting
+  Use the [High-Level Design template](../../../engagement/deliverables/hld-template/) and
+  [Low-Level Design template](../../../engagement/deliverables/lld-template/) as the starting
   shape — both already include the **Sovereignty controls** sections the
   auditor expects to see filled in (jurisdictional control matrix, data
   residency map, key custody, operator access).
@@ -57,8 +57,8 @@ For **each customer**, provide **≥ 2** artefacts from this set:
 - MG / landing-zone structure justified per data classification
 - Global / shared services justified or scoped out
 - Region selection rationale, tied to the jurisdictional matrix from
-  [B.1.1](../1-assess/1-1-governance-compliance-assessment/) and
-  [B.1.3](../1-assess/1-3-sovereign-architecture-infrastructure-readiness/)
+  [B.1.1](../../1-assess/1-1-governance-compliance-assessment/) and
+  [B.1.3](../../1-assess/1-3-sovereign-architecture-infrastructure-readiness/)
 
 ### Security & Access controls
 - Encryption design (at rest with CMK in mHSM, in transit with Private
@@ -81,8 +81,8 @@ For **each customer**, provide **≥ 2** artefacts from this set:
 - SLZ variant chosen and justified
 - mHSM, ACC, EKM patterns selected per data class
 - Region / data-class-approved service catalog (links to
-  [B.3.3](../3-delivery/3-3-service-catalog-vetting/))
-- Workforce alignment (links to [B.3.2](../3-delivery/3-2-sovereign-skills-clearances/))
+  [B.3.3](../../3-delivery/3-3-service-catalog-vetting/))
+- Workforce alignment (links to [B.3.2](../../3-delivery/3-2-sovereign-skills-clearances/))
 
 ---
 
@@ -90,7 +90,7 @@ For **each customer**, provide **≥ 2** artefacts from this set:
 
 | Item | Owner | Status | Last Updated | Notes |
 |---|---|---|---|---|
-| Customer A — artefact 1 (HLD / spec) | | ⬜ Not started | | |
+| Customer A — artefact 1 (High-Level Design / spec) | | ⬜ Not started | | |
 | Customer A — artefact 2 (diagram / runbook / IaC plan) | | ⬜ Not started | | |
 | Customer B — artefact 1 | | ⬜ Not started | | |
 | Customer B — artefact 2 | | ⬜ Not started | | |

@@ -1,0 +1,86 @@
+---
+title: Samples
+description: Runnable Microsoft GitHub repositories — Sovereign Landing Zone, Azure Landing Zone, Azure Verified Modules, Azure Policy, confidential computing, and Sentinel — to accelerate Digital Sovereignty delivery.
+sidebar:
+  label: Samples
+  order: 8
+---
+
+import { Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+Runnable Microsoft GitHub repositories you can fork, adapt, and deploy. Pairing
+a [reference architecture](../reference-architectures/) with one of these
+accelerators is how you turn design into deployed, demonstrable evidence for
+[B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) — fast, and
+repeatably across customers.
+
+<Aside type="caution" title="Always sanitise before reuse as evidence">
+  These repositories are starting points. Strip any tenant IDs, customer names,
+  and secrets before a fork becomes customer evidence, and pin to a release tag
+  so your deployment is reproducible.
+</Aside>
+
+## Sovereign platform accelerators
+
+<CardGrid>
+  <Card title="Sovereign Landing Zone" icon="rocket">
+    [Azure/sovereign-landing-zone](https://github.com/Azure/sovereign-landing-zone)
+    — the deployable Sovereign Landing Zone with the sovereign controls baseline.
+  </Card>
+  <Card title="Cloud for Sovereignty quickstarts" icon="seti:azure">
+    [Azure/cloud-for-sovereignty-quickstarts](https://github.com/Azure/cloud-for-sovereignty-quickstarts)
+    — policy initiatives, key management, and confidential-workload quickstarts.
+  </Card>
+</CardGrid>
+
+<Aside type="note">
+  Microsoft has signalled that the standalone Sovereign Landing Zone repository
+  will be **archived in the first half of 2026**, with the implementation moving
+  to the Terraform and Azure Landing Zone module library. Check the repository's
+  README for the current direction before you commit to a fork, and prefer the
+  Azure Verified Modules path for new builds.
+</Aside>
+
+## Azure Landing Zone & governance
+
+| Repository | Use it for |
+|---|---|
+| [Azure/Enterprise-Scale](https://github.com/Azure/Enterprise-Scale) | The Azure Landing Zone (enterprise-scale) reference implementation |
+| [Azure Verified Modules](https://azure.github.io/Azure-Verified-Modules/) | Pre-validated Bicep &amp; Terraform building blocks |
+| [Azure/bicep-registry-modules](https://github.com/Azure/bicep-registry-modules) | The Bicep module registry behind Azure Verified Modules |
+
+## Policy as code
+
+| Repository | Use it for |
+|---|---|
+| [Azure/azure-policy](https://github.com/Azure/azure-policy) | Built-in and community policy definitions / initiatives |
+| [Azure Policy regulatory compliance](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/regulatory-compliance) | Mapping initiatives to regulatory frameworks |
+
+## Confidential computing
+
+| Repository | Use it for |
+|---|---|
+| [Azure-Samples/confidential-container-samples](https://github.com/Azure-Samples/confidential-container-samples) | Confidential containers with attestation |
+| [Azure Confidential Computing docs](https://learn.microsoft.com/en-us/azure/confidential-computing/) | Choosing a Trusted Execution Environment pattern |
+
+## Security operations
+
+| Repository | Use it for |
+|---|---|
+| [Azure/Azure-Sentinel](https://github.com/Azure/Azure-Sentinel) | Detections, hunting queries, and workbooks for a sovereign Security Operations Center |
+
+## Samples mapped to Module B controls
+
+| Module B control | Recommended accelerator |
+|---|---|
+| [B.1.3 Sovereign Architecture & Infrastructure Readiness](../../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/) | Sovereign Landing Zone, Enterprise-Scale |
+| [B.2.1 Solution Design](../../module-b/2-design-poc-pilot/2-1-solution-design/) | Azure Verified Modules, Cloud for Sovereignty quickstarts |
+| [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) | Sovereign Landing Zone, Bicep registry modules, confidential-container samples |
+| [B.3.3 Service Catalog Vetting](../../module-b/3-delivery/3-3-service-catalog-vetting/) | Azure Policy (allowed resource types / locations) |
+| [B.3.4 Compliance Monitoring](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) | Azure Policy regulatory compliance, Azure Sentinel |
+
+<Aside type="tip">
+  Standardise on **one** accelerator per practice and template your fork. The
+  reuse is what lets you scale a sovereignty offering across many customers
+  without rebuilding the landing zone each time.
+</Aside>

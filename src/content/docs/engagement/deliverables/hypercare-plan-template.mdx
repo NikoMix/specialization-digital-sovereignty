@@ -1,10 +1,19 @@
 ---
 title: Hypercare Plan Template — Sovereignty hypercare
-description: Hypercare plan template for Digital Sovereignty handover. Includes quarterly sovereign controls review and regulatory-change watchlist.
+description: Hypercare plan template for Digital Sovereignty handover. Includes an alerts catalogue, operational procedures, incident action guides, quarterly sovereign controls review, and a regulatory-change watchlist.
 sidebar:
   label: Hypercare plan template
   order: 5
 ---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+**Hypercare** is the stabilisation period right after go-live, when the partner
+stays close to the customer's operations team while accountability transfers to
+business-as-usual. For a sovereign workload it is also where you prove the
+solution *stays* compliant under real operations. This template gives you the
+three things a sovereign hypercare needs: an **alerts catalogue**, **operational
+procedures**, and **incident action guides**.
 
 ## 1. Hypercare scope & duration
 
@@ -18,37 +27,157 @@ sidebar:
 
 ## 2. Entry criteria
 
-- [ ] Engagement [Definition of Done](../definition-of-done/) met
-- [ ] BAU operations team has completed KT sessions 1–8
-- [ ] Customer DPO / CISO have signed off the evidence pack
-- [ ] Runbook reviewed and adopted by ops team
+- [ ] Engagement [Definition of Done](../../definition-of-done/) met
+- [ ] Business-as-usual operations team has completed Knowledge Transfer sessions 1–8
+- [ ] Customer Data Protection Officer / Chief Information Security Officer have signed off the evidence pack
+- [ ] Runbook reviewed and adopted by operations team
 
 ## 3. Hypercare model
 
 | Service | Coverage | Channel | SLA |
 |---|---|---|---|
-| Sovereign SME on call | Business hours (customer jurisdiction) | shared channel | response (SLA): _______ |
+| Sovereign subject-matter expert on call | Business hours (customer jurisdiction) | shared channel | response (SLA): _______ |
 | Drift / Policy incident assist | Business hours | shared channel | response (SLA): _______ |
 | Customer Lockbox approval coaching | On request | shared channel | response (SLA): _______ |
 | Incident bridge join (Sentinel SEV1/2) | 24×7 | call bridge | response (SLA): _______ |
 | Weekly office hours | 1h / week | video call | scheduled |
 
-## 4. Quarterly sovereign controls review
+## 4. Alerts catalogue
+
+The signals a sovereign operations team must watch, and where each one routes.
+Tune thresholds to the customer's regulatory framework and risk appetite.
+
+| Alert | Source / signal | Severity | Trigger | Routes to | Action guide |
+|---|---|---|---|---|---|
+| Data residency violation | Azure Policy (allowed locations) | SEV1 | Any resource created outside an approved region | Sovereign SOC + practice lead | [Residency breach](#a-data-residency-breach) |
+| Unexpected operator access | Customer Lockbox / Entra audit logs | SEV1 | Lockbox request raised, denied, or approval SLA missed | Data Protection Officer + CISO | [Operator access](#b-unexpected-operator-access) |
+| Key custody anomaly | Managed HSM logs / Defender for Cloud | SEV1 | Unexpected key operation, failed rotation, or purge attempt | Security engineer + CISO | [Key compromise](#c-key-compromise-or-failed-rotation) |
+| Privileged role anomaly | Privileged Identity Management / Entra ID Protection | SEV2 | Off-hours activation or break-glass account used | SOC + identity administrator | [Operator access](#b-unexpected-operator-access) |
+| Regulatory compliance drop | Defender regulatory compliance dashboard | SEV2 | Compliance score falls below the agreed threshold | Compliance lead | [Compliance drift](#d-compliance-drift) |
+| Confidential attestation failure | Attestation service logs | SEV2 | A confidential workload fails attestation | Security engineer | [Compliance drift](#d-compliance-drift) |
+| Backup / disaster recovery failure | Backup vault / Azure Monitor | SEV2 | Failed backup or replication lag beyond the Recovery Point Objective | Operations team | [Disaster recovery](#e-disaster-recovery-failover) |
+| Policy non-compliance spike | Azure Policy compliance trend | SEV3 | New non-compliant resources above threshold | Operations team | [Compliance drift](#d-compliance-drift) |
+
+<Aside type="note">
+  Map every alert to a destination **before** hypercare entry: an alert with no
+  owner and no action guide is noise. Confirm each route works with a test
+  alert during the hypercare entry briefing.
+</Aside>
+
+## 5. Operational procedures
+
+The routine, scheduled work that keeps a sovereign workload compliant. Each
+procedure produces an artefact that doubles as evidence for
+[B.3.4 Compliance Monitoring & Continuous Assurance](../../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/).
+
+| Procedure | Cadence | Owner | Output / evidence |
+|---|---|---|---|
+| Policy drift review | Weekly | Operations team | Updated drift register |
+| Customer Lockbox approval | On demand (within SLA) | Approver matrix | Approval logged with justification |
+| Privileged access review | Monthly | Identity administrator | Roles recertified, anomalies actioned |
+| Key rotation check | Per rotation cadence | Security engineer | Rotation confirmed in Managed HSM logs |
+| Regulatory compliance export | Monthly + before each review | Compliance lead | Dated Defender for Cloud export |
+| Backup & restore verification | Monthly | Operations team | Logged restore test result |
+| Exceptions register review | Monthly | Practice lead | Exceptions current and justified |
+
+## 6. Action guides (incident playbooks)
+
+Step-by-step responses for the highest-impact sovereign incidents. Every
+playbook ends by assessing the **regulator-notification obligation** and
+capturing evidence.
+
+<Aside type="caution" title="Know the notification clock before an incident, not during one">
+  Several regulations impose strict notification windows — for example, GDPR
+  requires notifying the supervisory authority **within 72 hours** of becoming
+  aware of a qualifying personal-data breach. Record each in-scope regulation's
+  clock in the table at the end of this section.
+</Aside>
+
+### A. Data residency breach
+
+<Steps>
+
+1. **Detect** — residency alert fires (resource outside an approved region).
+2. **Contain** — stop / deallocate the offending resource; block further deploys via the policy gate.
+3. **Assess** — determine whether regulated data was processed or stored out of jurisdiction.
+4. **Notify** — if regulated data was exposed, start the regulator-notification clock and brief the Data Protection Officer.
+5. **Remediate** — redeploy in an approved region; add or tighten the `allowed locations` policy to deny-effect.
+6. **Evidence** — capture the alert, timeline, root cause, and the policy change.
+
+</Steps>
+
+### B. Unexpected operator access
+
+<Steps>
+
+1. **Detect** — Customer Lockbox request or anomalous privileged activation.
+2. **Verify** — confirm against the approver matrix whether the access was expected.
+3. **Decide** — approve only with documented justification; otherwise deny and revoke.
+4. **Contain** — if unauthorised, disable the identity and rotate any exposed credentials.
+5. **Assess & notify** — evaluate the regulator-notification obligation for operator access to regulated data.
+6. **Evidence** — store the Lockbox / Privileged Identity Management logs and the decision rationale.
+
+</Steps>
+
+### C. Key compromise or failed rotation
+
+<Steps>
+
+1. **Detect** — Managed HSM anomaly, failed rotation, or purge attempt.
+2. **Contain** — disable the affected key; confirm soft-delete and purge protection held.
+3. **Assess** — identify data encrypted with the key and whether confidentiality was at risk.
+4. **Rotate** — roll to a new key version; re-wrap dependent secrets and data-encryption keys.
+5. **Notify** — if regulated data confidentiality was at risk, brief the CISO and Data Protection Officer.
+6. **Evidence** — capture key logs, the rotation record, and the impact assessment.
+
+</Steps>
+
+### D. Compliance drift
+
+<Steps>
+
+1. **Detect** — compliance score drop, attestation failure, or policy non-compliance spike.
+2. **Triage** — identify the failing control and the resources involved.
+3. **Remediate** — apply the policy remediation task or fix the resource configuration.
+4. **Re-baseline** — re-run the Defender for Cloud compliance export to confirm recovery.
+5. **Evidence** — record before/after compliance exports and the remediation action.
+
+</Steps>
+
+### E. Disaster recovery failover
+
+<Steps>
+
+1. **Detect** — backup failure or replication lag beyond the Recovery Point Objective.
+2. **Decide** — declare a failover against the documented Recovery Time Objective.
+3. **Fail over** — execute the disaster recovery runbook, keeping replication in-jurisdiction.
+4. **Validate** — confirm key custody, policy compliance, and residency in the recovery region.
+5. **Evidence** — log the failover timeline, the validation results, and the restore test.
+
+</Steps>
+
+### Regulator-notification clocks
+
+| Regulation in scope | Notification window | Notify |
+|---|---|---|
+| | | |
+
+## 7. Quarterly sovereign controls review
 
 Schedule the first quarterly review **before** hypercare entry. Agenda:
 
-1. Defender Regulatory Compliance trend (last quarter)
+1. Defender regulatory compliance trend (last quarter)
 2. Azure Policy non-compliance trend + drift incidents
 3. Customer Lockbox activity (requests, approvers, response times)
-4. PIM activity (activations, anomalies)
-5. mHSM key operations + rotation status
-6. Sovereign SOC incident summary
+4. Privileged Identity Management activity (activations, anomalies)
+5. Managed HSM key operations + rotation status
+6. Sovereign Security Operations Center incident summary
 7. Regulatory-change watchlist (next 90 days)
 8. New Azure features in sovereign regions
 9. Exceptions register review
 10. Action register
 
-## 5. Regulatory-change watchlist
+## 8. Regulatory-change watchlist
 
 Track upcoming regulatory changes that may affect the customer:
 
@@ -57,31 +186,33 @@ Track upcoming regulatory changes that may affect the customer:
 | | | | | |
 
 Sources to monitor:
-- National DPA / supervisory authority publications
+- National data-protection authority / supervisory authority publications
 - NIS2 implementing acts / national transposition
-- DORA RTS / ITS publications
+- DORA regulatory and implementing technical standards
 - EU Data Boundary updates (Microsoft Trust Center)
 - Microsoft Cloud for Sovereignty roadmap
 
-## 6. Exit criteria
+## 9. Exit criteria
 
 - [ ] Zero unresolved high-severity sovereignty incidents
-- [ ] Ops team has run at least 1 quarterly review unaided
-- [ ] Customer ops team confirms readiness in writing
-- [ ] Hypercare-to-BAU formal sign-off captured
+- [ ] Operations team has run at least 1 quarterly review unaided
+- [ ] Operations team has executed at least 1 action guide unaided (or in a drill)
+- [ ] Customer operations team confirms readiness in writing
+- [ ] Hypercare-to-business-as-usual formal sign-off captured
 
-## 7. Sign-off
+## 10. Sign-off
 
 | Role | Name | Signature | Date |
 |---|---|---|---|
-| Customer ops lead | | | |
-| Customer DPO | | | |
-| Customer CISO | | | |
+| Customer operations lead | | | |
+| Customer Data Protection Officer | | | |
+| Customer Chief Information Security Officer | | | |
 | Partner sovereignty practice lead | | | |
 
 ---
 
 ## How this evidences Module B
 
-- Quarterly review evidences [B.3.4 Compliance Monitoring & Continuous Assurance](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)
-- Hypercare entry / exit sign-offs evidence [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/)
+- The alerts catalogue, operational procedures, and quarterly review evidence [B.3.4 Compliance Monitoring & Continuous Assurance](../../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/)
+- The action guides + disaster recovery playbook feed [B.4.1 Service Validation & Testing](../../../module-b/4-review-release/4-1-service-validation-testing/)
+- Hypercare entry / exit sign-offs evidence [B.4.2 Post-deployment Documentation](../../../module-b/4-review-release/4-2-post-deployment-documentation/)

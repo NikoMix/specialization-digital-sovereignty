@@ -88,11 +88,17 @@ For Module B pages, every page must additionally include:
 
 - **Jurisdictional callout** (`<Aside type="caution">`) reminding the consultant
   that evidence must be produced for the customer's specific jurisdiction(s).
-- **Cross-link to the matching engagement playbook page** under `../../engagement/`.
+- **Cross-link to the matching engagement playbook page** under `../../../engagement/`
+  (a Module B control page is three URL segments deep — see the relative-link rule
+  in "Cross-references" below).
 
-For Module A pages, every page must include an `<Aside type="note">` at the top
-stating: **"Reference only — Module A is a prerequisite for the Digital
-Sovereignty Specialization and is not re-audited at the Module B audit moment."**
+For Module A, there is now a **single consolidated** page
+(`src/content/docs/module-a/prerequisite-checklist.mdx`) rather than one page per
+control. It must include an `<Aside type="note">` at the top stating: **"Reference
+only — Module A is a prerequisite for the Digital Sovereignty Specialization and
+is not re-audited at the Module B audit moment."** It does not follow the strict
+control-page template; it is a simplified checklist plus a Module A → Module B
+mapping. Do not re-split it into per-control pages.
 
 ## Status icons (mandatory)
 
@@ -107,7 +113,27 @@ Use only these three icons in the `Status` column:
 ## Cross-references
 
 - Control numbers in prose always use dots: `A.2.1`, `B.3.1`. Never `A2.1` or just `2.1`.
-- Cross-link controls with **relative** paths (Astro doesn't auto-prefix base on absolute markdown links): from a Module B page like `src/content/docs/module-b/1-assess/1-1-governance-compliance-assessment.mdx`, link to `../../engagement/waf-assessment/` (not `/engagement/...`).
+- Cross-link pages with **relative** paths (Astro doesn't auto-prefix the base
+  path on absolute markdown links like `/engagement/...`).
+- **Relative-link depth rule (critical).** The site builds as directory-format
+  URLs with a trailing slash (e.g. `/module-b/1-assess/1-1-foo/`), so a relative
+  link resolves from the current page's own slug directory — **not** from its
+  source folder. Count the path segments in the current page's slug; that is how
+  many `../` you need to climb back to the site root, then append the target's
+  full path from root (with a trailing slash):
+  - Root page — `docs/audit-process.mdx` → slug `/audit-process/` (1 segment) →
+    `[B.1.1](../module-b/1-assess/1-1-governance-compliance-assessment/)`.
+  - One folder deep — `docs/engagement/waf-assessment.mdx` or
+    `docs/module-a/prerequisite-checklist.mdx` (2 segments) →
+    `[B.2.2](../../module-b/2-design-poc-pilot/2-2-well-architected-review/)`.
+  - Two folders deep — `docs/module-b/1-assess/1-1-foo.mdx` or
+    `docs/engagement/deliverables/hld-template.mdx` (3 segments) →
+    `[WAF assessment](../../../engagement/waf-assessment/)`.
+  - Sibling in the same folder: link via the parent, e.g. from
+    `docs/engagement/discovery-workshop.mdx` to its sibling use
+    `../qualification-questionnaire/` (NOT `./qualification-questionnaire/`).
+  After adding or moving cross-links, run `npm run check:links` against a fresh
+  `dist/` build (rebuild first) and confirm zero broken in-content links.
 - **Filenames must NOT contain dots** — Starlight strips them from URL slugs. Use `1-1-foo.mdx` (slug `/module-b/1-assess/1-1-foo/`) not `1.1-foo.mdx` (which becomes `/module-b/1-assess/11-foo/`).
 - Module B subdirectories are part of the slug: `module-b/1-assess/1-1-...`.
 - Never link to GitHub Issues by hard-coded number — they vary per fork.

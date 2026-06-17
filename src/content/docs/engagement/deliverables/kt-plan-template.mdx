@@ -1,33 +1,40 @@
 ---
-title: KT Plan Template — Sovereignty knowledge transfer
-description: Knowledge transfer plan template for Digital Sovereignty handover. Includes regulator-facing evidence walkthrough.
+title: Knowledge Transfer Plan Template — Sovereignty knowledge transfer
+description: Knowledge transfer plan template for Digital Sovereignty handover. Includes regulator-facing evidence walkthrough and a Microsoft Learn training guide.
 sidebar:
-  label: KT plan template
+  label: Knowledge Transfer plan template
   order: 4
 ---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A **Knowledge Transfer** plan moves the customer's operations team from
+"watching the partner run it" to "running it unaided". Pair every session with
+the role-based [training guide](../../training-guide/) so attendees can close
+skill gaps on Microsoft Learn before and after handover.
 
 ## 1. Audience & scope
 
 | Audience | What they need to know |
 |---|---|
-| BAU operations team | Daily ops, drift response, Customer Lockbox approval, regulator notification |
+| Business-as-usual operations team | Daily ops, drift response, Customer Lockbox approval, regulator notification |
 | Sovereignty practice lead (customer-side) | Sovereignty design intent, decision log, regulatory mapping |
-| Customer DPO | Evidence pack walkthrough, regulator-facing artefacts |
-| Customer CISO | Security baseline, incident response, sovereign SOC |
-| Customer service owner | Workload behaviour, SLAs, change process |
+| Customer Data Protection Officer | Evidence pack walkthrough, regulator-facing artefacts |
+| Customer Chief Information Security Officer | Security baseline, incident response, sovereign Security Operations Center |
+| Customer service owner | Workload behaviour, service-level agreements, change process |
 
 ## 2. KT sessions
 
 | # | Session | Audience | Duration | Materials |
 |---|---|---|---|---|
-| 1 | Sovereignty design overview | All | 2h | HLD + jurisdictional matrix |
-| 2 | SLZ + Policy walkthrough | Ops + practice lead | 2h | LLD + Policy initiative assignments |
-| 3 | Customer Lockbox + PIM | Ops + CISO | 1h | Approval workflow + audit logs |
+| 1 | Sovereignty design overview | All | 2h | High-Level Design + jurisdictional matrix |
+| 2 | Sovereign Landing Zone + Policy walkthrough | Ops + practice lead | 2h | Low-Level Design + Policy initiative assignments |
+| 3 | Customer Lockbox + Privileged Identity Management | Ops + CISO | 1h | Approval workflow + audit logs |
 | 4 | Confidential compute + key custody | Ops + CISO + DPO | 2h | Key hierarchy + attestation policy |
 | 5 | Monitoring stack + drift response | Ops + SOC | 2h | Defender + Policy + Sentinel |
 | 6 | Incident response + regulator notification | SOC + CISO + DPO | 2h | Runbook + notification matrix |
 | 7 | **Regulator-facing evidence walkthrough** | DPO + CISO | 2h | Evidence pack |
-| 8 | DR test (tabletop) | Ops + SOC | 3h | DR runbook |
+| 8 | Disaster recovery test (tabletop) | Ops + SOC | 3h | Disaster recovery runbook |
 | 9 | Hypercare entry briefing | All | 1h | Hypercare plan |
 
 ## 3. Materials checklist
@@ -47,19 +54,40 @@ For each session:
 - [ ] Open questions logged + assigned
 - [ ] Re-run scheduled if knowledge check fails
 
-## 5. Sign-off
+## 5. Role-based training guide
+
+Assign each operations role a Microsoft Learn path so they meet the session
+prerequisites and can sustain the platform after handover. The full mapping —
+learning paths, certifications, and which Module B control each one supports —
+is in the [training guide](../../training-guide/).
+
+| Role | Primary certification target | Start here |
+|---|---|---|
+| Cloud / sovereignty architect | Azure Solutions Architect Expert (AZ-305) | [Sovereignty docs](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/) |
+| Security operations team | Security Operations Analyst (SC-200) | [Microsoft Sentinel training](https://learn.microsoft.com/en-us/training/browse/?products=microsoft-sentinel) |
+| Identity administrator | Identity & Access Administrator (SC-300) | [Privileged Identity Management](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure) |
+| Compliance / Data Protection Officer | Information Protection & Compliance Administrator (SC-400) | [Microsoft Purview training](https://learn.microsoft.com/en-us/training/browse/?products=microsoft-purview) |
+
+<Aside type="tip">
+  Capture each attendee's completed Learn modules and certification status in
+  the [evidence tracker](../../../requirements/) — sovereign-skills evidence
+  supports [B.3.2 Sovereign Skills &amp; Clearances](../../../module-b/3-delivery/3-2-sovereign-skills-clearances/).
+</Aside>
+
+## 6. Sign-off
 
 | Role | Name | Signature | Date |
 |---|---|---|---|
 | Customer service owner | | | |
 | Customer ops lead | | | |
-| Customer DPO | | | |
-| Customer CISO | | | |
+| Customer Data Protection Officer | | | |
+| Customer Chief Information Security Officer | | | |
 
 ---
 
 ## How this evidences Module B
 
-- KT session 7 (regulator-facing evidence walkthrough) is direct evidence for
-  [B.4.2 Post-deployment Documentation](../../module-b/4-review-release/4-2-post-deployment-documentation/).
-- KT session 8 (DR tabletop) feeds [B.4.1 Service Validation & Testing](../../module-b/4-review-release/4-1-service-validation-testing/).
+- Knowledge Transfer session 7 (regulator-facing evidence walkthrough) is direct evidence for
+  [B.4.2 Post-deployment Documentation](../../../module-b/4-review-release/4-2-post-deployment-documentation/).
+- Knowledge Transfer session 8 (disaster recovery tabletop) feeds [B.4.1 Service Validation & Testing](../../../module-b/4-review-release/4-1-service-validation-testing/).
+- The role-based training guide + completion records support [B.3.2 Sovereign Skills & Clearances](../../../module-b/3-delivery/3-2-sovereign-skills-clearances/).

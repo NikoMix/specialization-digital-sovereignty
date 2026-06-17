@@ -1,0 +1,131 @@
+---
+title: Resources
+description: Curated Microsoft Learn, Azure Architecture Center, and sovereignty documentation that supports each Digital & Data Sovereignty specialization area, plus a glossary of terms.
+sidebar:
+  label: Resources
+  order: 7
+---
+
+import { Aside, CardGrid, Card } from '@astrojs/starlight/components';
+
+A curated, verified set of Microsoft references for delivering a Digital &amp;
+Data Sovereignty engagement. Every link is grouped by specialization area so you
+can hand the right material to the right person, and the
+[glossary](#abbreviations--terms) at the bottom expands every term used across
+this toolkit.
+
+<Aside type="tip">
+  Use these references alongside the runnable code in [Samples](../samples/) and
+  the role-based [training guide](../training-guide/). The
+  [project plan](../../project-plan/) tells you *when* in the engagement each one
+  is needed.
+</Aside>
+
+## Foundational sovereignty documentation
+
+<CardGrid>
+  <Card title="Microsoft Cloud for Sovereignty" icon="approve-check-circle">
+    The product hub for sovereign cloud — [sovereignty documentation](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/)
+    and the [industry sovereignty guidance](https://learn.microsoft.com/en-us/industry/sovereignty/).
+  </Card>
+  <Card title="Sovereign Landing Zone" icon="rocket">
+    [Sovereign Landing Zone overview](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/public/overview-sovereign-landing-zone)
+    — the reference platform that anchors most engagements.
+  </Card>
+  <Card title="EU Data Boundary" icon="information">
+    [EU Data Boundary explained](https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn)
+    — data-residency commitments for European customers.
+  </Card>
+  <Card title="Customer Lockbox" icon="seti:lock">
+    [Customer Lockbox overview](https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview)
+    — operator-access approval for sovereign operations.
+  </Card>
+</CardGrid>
+
+## Azure Architecture Center
+
+The Azure Architecture Center is the primary source of architecture guidance —
+use it to justify design decisions in your High-Level and Low-Level Design.
+
+| Resource | Use it for |
+|---|---|
+| [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/) | Reference architectures and design patterns |
+| [Browse architectures](https://learn.microsoft.com/en-us/azure/architecture/browse/) | Filterable catalogue of proven solutions |
+| [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/) | The five pillars the auditor probes |
+| [Well-Architected security pillar](https://learn.microsoft.com/en-us/azure/well-architected/security/) | Security guidance for sovereign workloads |
+| [Cloud Adoption Framework](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/) | Strategy, plan, ready, govern, secure |
+| [Landing zone deployment](https://learn.microsoft.com/en-us/azure/architecture/landing-zones/landing-zone-deploy) | How landing zones are structured and deployed |
+| [Azure reliability hub](https://learn.microsoft.com/en-us/azure/reliability/) | Business continuity and disaster recovery patterns |
+
+## Security, identity & compliance
+
+| Resource | Specialization area |
+|---|---|
+| [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/) | Security &amp; access control |
+| [Microsoft Defender for Cloud](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction) | Continuous compliance &amp; posture |
+| [Regulatory compliance dashboard](https://learn.microsoft.com/en-us/azure/defender-for-cloud/regulatory-compliance-dashboard) | Compliance monitoring evidence |
+| [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview) | Sovereign Security Operations Center |
+| [Privileged Identity Management](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure) | Just-in-time privileged access |
+| [Microsoft Entra identity](https://learn.microsoft.com/en-us/entra/identity/) | Identity foundation |
+| [Azure Policy regulatory compliance](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/regulatory-compliance) | Policy-as-code enforcement |
+| [Microsoft Purview Compliance Manager](https://learn.microsoft.com/en-us/purview/compliance-manager) | ISO 27001 / NIST / GDPR control assessments |
+| [GDPR on the Microsoft cloud](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr) | Data-protection regulation mapping |
+
+## Confidential computing & key management
+
+| Resource | Use it for |
+|---|---|
+| [Azure Confidential Computing](https://learn.microsoft.com/en-us/azure/confidential-computing/) | Protecting data *in use* |
+| [Confidential computing deployment models](https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-computing-deployment-models) | Choosing the right Trusted Execution Environment pattern |
+| [Azure Key Vault Managed HSM](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/) | Customer-held key custody |
+
+## Resources mapped to Module B controls
+
+| Module B control | Start with these resources |
+|---|---|
+| [B.1.2 Security & Access Control](../../module-b/1-assess/1-2-security-access-control-assessment/) | Zero Trust, Privileged Identity Management, Defender for Cloud |
+| [B.1.3 Sovereign Architecture & Infrastructure Readiness](../../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/) | Sovereign Landing Zone overview, landing zone deployment, reliability hub |
+| [B.2.1 Solution Design](../../module-b/2-design-poc-pilot/2-1-solution-design/) | Architecture Center, Well-Architected Framework |
+| [B.2.2 Well-Architected Review](../../module-b/2-design-poc-pilot/2-2-well-architected-review/) | Well-Architected security pillar, Azure Well-Architected Review |
+| [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) | Landing zone deployment, Managed HSM, Confidential Computing |
+| [B.3.4 Compliance Monitoring](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) | Regulatory compliance dashboard, Azure Policy, Purview Compliance Manager |
+
+## Abbreviations & terms
+
+Every abbreviation used across this toolkit, expanded once here so the rest of
+the guidance can stay readable.
+
+| Term | Meaning |
+|---|---|
+| Azure Confidential Computing | Protects data *in use* by running it inside a hardware Trusted Execution Environment |
+| Architecture Decision Record | A short, dated record of one significant design decision and its rationale |
+| Azure Landing Zone | Microsoft's baseline platform architecture; the Sovereign Landing Zone extends it |
+| Azure Verified Modules | Microsoft-maintained, pre-validated Bicep and Terraform modules |
+| Business as usual | Steady-state operations after the project hands over |
+| Business continuity & disaster recovery | Plans and patterns that keep services running and recoverable |
+| Bring Your Own Key / Hold Your Own Key | Customer-supplied key models for cloud encryption |
+| Cloud Adoption Framework | Microsoft's end-to-end cloud adoption guidance |
+| Chief Information Security Officer | The customer's senior security decision-maker |
+| Customer-managed key | An encryption key the customer controls (often held in a Managed HSM) |
+| Definition of Done | The agreed checklist that marks a deliverable complete |
+| Data Protection Officer | The customer's data-protection / privacy accountable role |
+| Disaster recovery | Restoring service after a major failure or regional outage |
+| Hardware Security Module / Managed HSM | Tamper-resistant key storage; the managed service version in Azure |
+| High-Level Design | The architecture document describing *what* the solution is and *why* |
+| Infrastructure as Code | Defining infrastructure in version-controlled templates (Bicep / Terraform) |
+| ISSI | The independent third-party auditor Microsoft designates to run the audit interview |
+| Knowledge Transfer | Structured handover so the customer can operate the solution unaided |
+| Low-Level Design | The build-ready document describing *how* each component is implemented |
+| Management group | An Azure scope above subscriptions used to apply governance |
+| Privileged Identity Management | Just-in-time, approval-gated activation of privileged roles |
+| Proof of Concept | A small build that proves a design approach before full delivery |
+| Role-based access control | Granting access by assigning roles at a defined scope |
+| Recovery Time Objective / Recovery Point Objective | Maximum tolerable downtime / data loss |
+| Secure Key Release | Releasing a key only to an attested confidential workload |
+| Service-level agreement | The committed level of service (for example, response time) |
+| Sovereign Landing Zone | The Microsoft Cloud for Sovereignty reference platform |
+| Security Operations Center | The team and tooling that monitor and respond to security events |
+| Subject Matter Expert | A specialist consulted for a specific domain |
+| Trusted Execution Environment | A hardware-isolated environment that protects data in use |
+| Well-Architected Framework | Microsoft's five-pillar architecture quality model (distinct from a web application firewall) |
+| Zero Trust | A security model that verifies explicitly and assumes breach |

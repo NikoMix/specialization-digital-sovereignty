@@ -1,0 +1,80 @@
+---
+title: Training Guide
+description: A role-based Microsoft Learn training guide for Digital & Data Sovereignty — learning paths and certifications mapped to engagement roles and Module B controls, for knowledge transfer and team readiness.
+sidebar:
+  label: Training guide
+  order: 9
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+A role-based Microsoft Learn curriculum for everyone who builds, audits, or
+operates a sovereign solution. Use it two ways: to get **your own delivery team**
+specialization-ready, and as the backbone of the customer
+[Knowledge Transfer plan](../deliverables/kt-plan-template/) so the operations
+team can run the platform after handover.
+
+<Aside type="tip">
+  Capturing who completed which learning path — and which certifications your
+  team holds — is direct evidence for
+  [B.3.2 Sovereign Skills &amp; Clearances](../../module-b/3-delivery/3-2-sovereign-skills-clearances/).
+  Track completion in the [evidence tracker](../../requirements/).
+</Aside>
+
+## How to use this guide
+
+<Steps>
+
+1. Match each person to a **role** in the table below.
+
+2. Assign the role's **learning path** as the baseline, and the **certification**
+   as the stretch goal.
+
+3. Record completion dates and certification IDs in the evidence tracker.
+
+4. Re-use the same mapping in the customer Knowledge Transfer plan so the
+   operations team builds the same skills you did.
+
+</Steps>
+
+## Learning paths by role
+
+| Role | Certification target | Start learning here |
+|---|---|---|
+| Sovereignty / cloud architect | [Azure Solutions Architect Expert (AZ-305)](https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/) | [Architect network infrastructure](https://learn.microsoft.com/en-us/training/paths/architect-network-infrastructure/) |
+| Cybersecurity architect | [Cybersecurity Architect Expert (SC-100)](https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/) | [SC-100 course](https://learn.microsoft.com/en-us/training/courses/sc-100t00) |
+| Security engineer | [Azure Security Engineer (AZ-500)](https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/) | [Microsoft Sentinel training](https://learn.microsoft.com/en-us/training/browse/?products=microsoft-sentinel) |
+| Security operations analyst | [Security Operations Analyst (SC-200)](https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/) | [Microsoft Sentinel training](https://learn.microsoft.com/en-us/training/browse/?products=microsoft-sentinel) |
+| Identity & access administrator | [Identity &amp; Access Administrator (SC-300)](https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/) | [Privileged Identity Management](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure) |
+| Compliance / Data Protection Officer | [Information Protection &amp; Compliance Administrator (SC-400)](https://learn.microsoft.com/en-us/credentials/certifications/information-protection-and-compliance-administrator/) | [Microsoft Purview training](https://learn.microsoft.com/en-us/training/browse/?products=microsoft-purview) |
+
+## Sovereignty-specific learning
+
+These topics are not a single certification but are essential to sovereign
+delivery. Assign them to architects and engineers alongside the core paths.
+
+| Topic | Learn resource |
+|---|---|
+| Microsoft Cloud for Sovereignty | [Sovereignty documentation](https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/) |
+| Confidential computing | [Confidential computing training](https://learn.microsoft.com/en-us/training/browse/?terms=confidential%20computing) |
+| Zero Trust | [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/) |
+| Key custody | [Azure Key Vault Managed HSM](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/) |
+| Data protection regulation | [GDPR on the Microsoft cloud](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr) |
+
+## Training mapped to Module B controls
+
+| Module B control | Train the team on |
+|---|---|
+| [B.1.2 Security & Access Control](../../module-b/1-assess/1-2-security-access-control-assessment/) | SC-100, Zero Trust, Privileged Identity Management |
+| [B.1.3 Sovereign Architecture & Infrastructure Readiness](../../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/) | AZ-305, Microsoft Cloud for Sovereignty |
+| [B.2.1 Solution Design](../../module-b/2-design-poc-pilot/2-1-solution-design/) | AZ-305, Well-Architected Framework |
+| [B.3.1 Deployment](../../module-b/3-delivery/3-1-deployment/) | AZ-500, confidential computing, Managed HSM |
+| [B.3.2 Sovereign Skills & Clearances](../../module-b/3-delivery/3-2-sovereign-skills-clearances/) | All role certifications above |
+| [B.3.4 Compliance Monitoring](../../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/) | SC-200, SC-400, Microsoft Purview |
+
+<Aside type="note">
+  Microsoft Learn paths and exam codes change over time. Browse the live
+  [Microsoft Learn training catalogue](https://learn.microsoft.com/en-us/training/)
+  and the [certifications list](https://learn.microsoft.com/en-us/credentials/certifications/)
+  to confirm the current path before you publish a customer training plan.
+</Aside>

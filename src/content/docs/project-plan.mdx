@@ -1,0 +1,207 @@
+---
+title: End-to-End Project Plan
+description: A phase-by-phase project plan a consultant can act on to deliver a Digital & Data Sovereignty solution and pass the Module B audit — tying phases to Module B controls, mandatory Microsoft assessments, deliverables, resources, samples, knowledge transfer, and hypercare.
+---
+
+import { Aside, Steps, Card, CardGrid } from '@astrojs/starlight/components';
+
+This is the spine of the whole toolkit: a single, ordered plan you can run from
+first customer conversation to audit badge. Each phase names the **Module B
+controls** it satisfies, the **mandatory Microsoft assessment** to run, the
+**deliverables** to produce, and the **evidence** to file. Work the phases in
+order and the evidence pack assembles itself.
+
+<Aside type="tip" title="Where this fits">
+  Read this page first, then drill into the linked
+  [Module B controls](../module-b/1-assess/1-1-governance-compliance-assessment/),
+  [engagement deliverables](../engagement/deliverables/hld-template/),
+  [mandatory assessments](../engagement/assessment-platform-inputs/),
+  [resources](../engagement/resources/), and [samples](../engagement/samples/).
+  Track status in the [evidence tracker](../evidence-tracker/).
+</Aside>
+
+## Engagement at a glance
+
+| Item | Value |
+|---|---|
+| In scope for audit | **Module B only** (8-hour audit by the third-party auditor) |
+| Prerequisite | [Module A – Cloud Foundation](../module-a/prerequisite-checklist/) (already passed, not re-audited) |
+| Customers per control | 2 unique; at least 1 on Microsoft public cloud |
+| Evidence window | 24 months (Module B); 12 months (Module A) |
+| Program version | V1.2 — active 1 January – 30 June 2026 |
+
+## The plan on a page
+
+| Phase | Module B controls | Mandatory / recommended assessment | Primary deliverables |
+|---|---|---|---|
+| 0 — Qualify &amp; mobilise | — | Confirm Module A prerequisite | Offering one-pager, qualification questionnaire |
+| 1 — Assess | B.1.1, B.1.2, B.1.3 | Cloud Adoption Security Review | Discovery workshop notes, assessment reports |
+| 2 — Design, PoC &amp; Pilot | B.2.1, B.2.2, B.2.3 | **Azure Well-Architected Review** | High-Level Design, Low-Level Design, PoC/Pilot artefacts |
+| 3 — Delivery | B.3.1, B.3.2, B.3.3, B.3.4 | Azure Landing Zone Review | Deployed Sovereign Landing Zone, runbook, skilling records |
+| 4 — Review &amp; Release | B.4.1, B.4.2 | Re-run Well-Architected Review (validation) | Test results, post-deployment documentation |
+| 5 — Knowledge Transfer &amp; Hypercare | reinforces B.3.4, B.4.1, B.4.2 | — | Knowledge Transfer plan, hypercare plan |
+| 6 — Audit &amp; badge | all of the above | — | Evidence pack, audit sign-off |
+
+---
+
+## Phase 0 — Qualify & mobilise
+
+**Goal:** confirm the customer and engagement qualify, and stand up the workspace.
+
+<Steps>
+
+1. Confirm the [Module A prerequisite](../module-a/prerequisite-checklist/) is already passed (A+B audit in the last 2 years, or AEMSP 3.A in the last calendar year).
+2. Confirm the customer pool: 2 unique customers per control, at least 1 on Microsoft public cloud, all evidence within 24 months.
+3. Qualify the opportunity with the [offering one-pager](../engagement/offering-one-pager/) and [qualification questionnaire](../engagement/qualification-questionnaire/).
+4. Identify the customer's **jurisdiction(s)** and applicable regulations (for example GDPR, NIS2, DORA) — this drives every later phase.
+5. Stand up the [evidence tracker](../evidence-tracker/) and assign control owners.
+
+</Steps>
+
+<Aside type="caution" title="Jurisdiction first">
+  Every piece of Module B evidence must be produced for the customer's **specific
+  jurisdiction(s)**. Fix the jurisdiction and regulatory framework now, before any
+  design work — it determines regions, key custody, and operator-access controls.
+</Aside>
+
+## Phase 1 — Assess
+
+**Goal:** establish the sovereign baseline — governance, security, and architecture readiness.
+
+**Controls:** [B.1.1 Governance &amp; Compliance Assessment](../module-b/1-assess/1-1-governance-compliance-assessment/), [B.1.2 Security &amp; Access Control Assessment](../module-b/1-assess/1-2-security-access-control-assessment/), [B.1.3 Sovereign Architecture &amp; Infrastructure Readiness](../module-b/1-assess/1-3-sovereign-architecture-infrastructure-readiness/).
+
+<Steps>
+
+1. Run the [discovery workshop](../engagement/discovery-workshop/) to capture data classification, residency requirements, and regulatory obligations.
+2. Map each obligation to a control objective and a candidate Azure capability (use the [resources](../engagement/resources/) hub).
+3. Assess the security baseline with Defender for Cloud and the **Cloud Adoption Security Review**.
+4. Produce a residency matrix and a management-group / landing-zone target diagram for B.1.3.
+5. Capture business continuity and disaster recovery objectives (Recovery Time Objective and Recovery Point Objective).
+
+</Steps>
+
+**Evidence produced:** governance &amp; compliance assessment report (B.1.1), encryption / identity / baseline assessment (B.1.2), residency matrix + landing-zone diagrams + business continuity plan (B.1.3).
+
+## Phase 2 — Design, PoC & Pilot
+
+**Goal:** design the sovereign solution and prove it works.
+
+**Controls:** [B.2.1 Solution Design](../module-b/2-design-poc-pilot/2-1-solution-design/), [B.2.2 Well-Architected Review](../module-b/2-design-poc-pilot/2-2-well-architected-review/), [B.2.3 Proof of Concept / Pilot](../module-b/2-design-poc-pilot/2-3-proof-of-concept-pilot/).
+
+<Steps>
+
+1. Write the [High-Level Design](../engagement/deliverables/hld-template/) covering residency, security, hybrid, governance, and operations.
+2. Write the [Low-Level Design](../engagement/deliverables/lld-template/) detailing key custody (Managed HSM, Secure Key Release), confidential computing, and network topology.
+3. Run the **mandatory** [Azure Well-Architected Review](../engagement/assessment-platform-inputs/) against 2 sovereign workloads (2 pillars each) — this is the program's flagship assessment.
+4. Build a [proof of concept or pilot](../engagement/samples/) using Microsoft accelerators; capture a test plan and outcomes.
+
+</Steps>
+
+<Aside type="note" title="The mandatory assessment lives here">
+  The [Azure Well-Architected Review](https://learn.microsoft.com/en-us/assessments/azure-architecture-review/)
+  is the mandatory engagement action and the primary evidence for B.2.2. Run it
+  during design, then re-run it at Phase 4 to show the gaps were closed. See the
+  [mandatory assessments](../engagement/assessment-platform-inputs/) page for the
+  full run procedure.
+</Aside>
+
+**Evidence produced:** High-Level &amp; Low-Level Design documents (B.2.1), Well-Architected Review export for 2 workloads (B.2.2), PoC/Pilot test plan + outcomes (B.2.3).
+
+## Phase 3 — Delivery
+
+**Goal:** deploy the sovereign solution to production with controls enforced.
+
+**Controls:** [B.3.1 Deployment](../module-b/3-delivery/3-1-deployment/), [B.3.2 Sovereign Skills &amp; Clearances](../module-b/3-delivery/3-2-sovereign-skills-clearances/), [B.3.3 Service Catalog Vetting](../module-b/3-delivery/3-3-service-catalog-vetting/), [B.3.4 Compliance Monitoring](../module-b/3-delivery/3-4-compliance-monitoring-continuous-assurance/).
+
+<Steps>
+
+1. Deploy a Sovereign Landing Zone as infrastructure-as-code, with confidential computing, Customer Lockbox, Privileged Identity Management, and Azure Policy gates (use the [samples](../engagement/samples/)).
+2. Run the Azure Landing Zone Review to validate the deployment.
+3. Record team skilling and in-jurisdiction clearances using the [training guide](../engagement/training-guide/) (B.3.2).
+4. Vet and document the approved service catalogue with a quarterly review cadence (B.3.3).
+5. Stand up compliance monitoring — Defender regulatory compliance dashboard, Microsoft Purview, and Azure Policy (B.3.4).
+6. Write the operational [runbook](../engagement/deliverables/runbook-template/).
+
+</Steps>
+
+**Evidence produced:** production deployment evidence (B.3.1), role matrix + certifications (B.3.2), approved catalogue + audit logs + quarterly review (B.3.3), compliance dashboards + reports (B.3.4).
+
+## Phase 4 — Review & Release
+
+**Goal:** validate the solution against its requirements and document it for operations.
+
+**Controls:** [B.4.1 Service Validation &amp; Testing](../module-b/4-review-release/4-1-service-validation-testing/), [B.4.2 Post-deployment Documentation](../module-b/4-review-release/4-2-post-deployment-documentation/).
+
+<Steps>
+
+1. Execute the validation test plan, including a residency and key-custody check in any recovery region.
+2. Re-run the Well-Architected Review to evidence that design gaps were remediated.
+3. Capture test execution, logs, and formal sign-off (B.4.1).
+4. Finalise standard operating procedures and version-controlled implementation artefacts (B.4.2).
+
+</Steps>
+
+**Evidence produced:** test plan + execution + logs + sign-off (B.4.1), standard operating procedures + version-controlled artefacts (B.4.2).
+
+## Phase 5 — Knowledge Transfer & Hypercare
+
+**Goal:** hand the solution to the customer's operations team and stabilise it.
+
+<Steps>
+
+1. Deliver the [Knowledge Transfer plan](../engagement/deliverables/kt-plan-template/) sessions, backed by the [training guide](../engagement/training-guide/).
+2. Enter [hypercare](../engagement/deliverables/hypercare-plan-template/): stand up the alerts catalogue, operational procedures, and incident action guides.
+3. Run the first quarterly sovereign controls review with the operations team.
+4. Meet the hypercare exit criteria and capture the business-as-usual sign-off.
+
+</Steps>
+
+**Evidence produced:** Knowledge Transfer records reinforce B.3.2; hypercare procedures and quarterly review reinforce B.3.4, B.4.1, and B.4.2.
+
+## Phase 6 — Audit & badge
+
+**Goal:** pass the Module B audit.
+
+<Steps>
+
+1. Assemble the evidence pack against the [audit process](../audit-process/) checklist.
+2. Confirm every control meets its [Definition of Done](../engagement/definition-of-done/) and the 24-month freshness rule.
+3. Submit evidence and complete the auditor interview.
+4. Remediate any findings, then publish the specialization badge.
+
+</Steps>
+
+---
+
+## Scale this across customers
+
+The point of running the engagement this way is **repeatability**. After the first
+delivery you have a reusable machine — invest a little to make each subsequent
+customer faster.
+
+<CardGrid>
+  <Card title="Templatise the deliverables" icon="document">
+    Keep the [High-Level](../engagement/deliverables/hld-template/) and
+    [Low-Level Design](../engagement/deliverables/lld-template/) templates as your
+    starting point; only the jurisdiction-specific sections change per customer.
+  </Card>
+  <Card title="Reuse the accelerators" icon="rocket">
+    Standardise on the [samples](../engagement/samples/) — Sovereign Landing Zone,
+    confidential computing, and policy-as-code — so deployment is configuration,
+    not invention.
+  </Card>
+  <Card title="Productise assessments" icon="approve-check">
+    Make the [mandatory assessments](../engagement/assessment-platform-inputs/) a
+    fixed step in every engagement; the outputs are both design input and audit evidence.
+  </Card>
+  <Card title="Build the team once" icon="open-book">
+    Use the [training guide](../engagement/training-guide/) to certify your team
+    once, then re-use the same curriculum for each customer's operations team.
+  </Card>
+</CardGrid>
+
+<Aside type="tip" title="One evidence pack, two uses">
+  Everything you produce for the customer doubles as audit evidence. If you run the
+  phases in order and file each artefact in the [evidence tracker](../evidence-tracker/)
+  as you go, the Module B audit becomes a formality rather than a scramble.
+</Aside>
